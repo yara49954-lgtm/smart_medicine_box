@@ -3,142 +3,714 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>منبه الدواء برو — Smart Medicine Box</title>
+<title>AI Smart Pharmacy — منبه الدواء برو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  --bg: #f2f6fa;
-  --bg-elev: #eaf0f6;
+  --pri: #0d9488;
+  --pri-dark: #0f766e;
+  --pri-soft: rgba(13, 148, 136, 0.11);
+  --pri-glow: rgba(13, 148, 136, 0.24);
+  --sec: #2563eb;
+  --sec-soft: rgba(37, 99, 235, 0.11);
+
+  --bg: #f4f7fb;
+  --bg-elev: #ebf0f7;
   --card: #ffffff;
-  --text: #16202c;
-  --muted: #617082;
-  --pri: #0f9aa6;
-  --pri-soft: rgba(15, 154, 166, .12);
-  --bad: #d64545;
-  --bad-soft: rgba(214, 69, 69, .12);
-  --good: #1e9e63;
-  --good-soft: rgba(30, 158, 99, .12);
-  --warn: #e69a1c;
-  --warn-soft: rgba(230, 154, 28, .14);
-  --line: #dfe6ee;
-  --shadow: 0 8px 24px rgba(22, 32, 44, .06);
-  --shadow-lg: 0 18px 42px rgba(22, 32, 44, .14);
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-muted: #64748b;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+
+  --good: #10b981;
+  --good-soft: rgba(16, 185, 129, 0.12);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --bad: #ef4444;
+  --bad-soft: rgba(239, 68, 68, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.16);
+
+  --radius-sm: 10px;
   --radius: 16px;
-  --tr: .2s ease;
+  --radius-lg: 22px;
+  --sidebar-w: 272px;
+  --header-h: 68px;
+  --tr: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d131a;
-    --bg-elev: #131c26;
-    --card: #17212c;
-    --text: #ecf2f8;
-    --muted: #93a2b4;
-    --pri-soft: rgba(15, 154, 166, .18);
-    --bad: #ef7b6d;
-    --bad-soft: rgba(239, 123, 109, .16);
-    --good: #4cc38a;
-    --good-soft: rgba(76, 195, 138, .16);
-    --warn: #f2b441;
-    --warn-soft: rgba(242, 180, 65, .16);
-    --line: #273444;
-    --shadow: 0 10px 26px rgba(0, 0, 0, .28);
-    --shadow-lg: 0 20px 46px rgba(0, 0, 0, .45);
+    --bg: #090e17;
+    --bg-elev: #111827;
+    --card: #131c2e;
+    --sidebar-bg: #070b12;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #1e293b;
+    --pri-soft: rgba(13, 148, 136, 0.18);
+    --sec-soft: rgba(59, 130, 246, 0.18);
+    --good: #34d399;
+    --good-soft: rgba(52, 211, 153, 0.15);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.15);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
     color-scheme: dark;
   }
 }
+
 :root[data-theme="dark"] {
-  --bg: #0d131a;
-  --bg-elev: #131c26;
-  --card: #17212c;
-  --text: #ecf2f8;
-  --muted: #93a2b4;
-  --pri-soft: rgba(15, 154, 166, .18);
-  --bad: #ef7b6d;
-  --bad-soft: rgba(239, 123, 109, .16);
-  --good: #4cc38a;
-  --good-soft: rgba(76, 195, 138, .16);
-  --warn: #f2b441;
-  --warn-soft: rgba(242, 180, 65, .16);
-  --line: #273444;
-  --shadow: 0 10px 26px rgba(0, 0, 0, .28);
-  --shadow-lg: 0 20px 46px rgba(0, 0, 0, .45);
+  --bg: #090e17;
+  --bg-elev: #111827;
+  --card: #131c2e;
+  --sidebar-bg: #070b12;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #1e293b;
+  --pri-soft: rgba(13, 148, 136, 0.18);
+  --sec-soft: rgba(59, 130, 246, 0.18);
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.15);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-family: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   transition: background var(--tr), color var(--tr);
+  overflow-x: hidden;
 }
-main {
-  max-width: 920px;
+
+/* App Shell Layout */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.sb-brand {
+  padding: 20px 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.sb-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--pri), var(--sec));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 6px 18px var(--pri-glow);
+  flex-shrink: 0;
+}
+
+.sb-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.sb-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+}
+
+.sb-close {
+  display: none;
+  background: rgba(255,255,255,0.08);
+  border: 0;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  padding: 0;
+}
+
+.sb-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sb-section-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sidebar-muted);
+  padding: 10px 12px 4px;
+}
+
+.sb-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--sidebar-text);
+  padding: 10px 13px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--tr);
+  text-align: right;
+}
+
+.sb-item:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+  transform: translateX(-2px);
+}
+
+.sb-item.on {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pri) 22%, transparent), color-mix(in srgb, var(--pri) 36%, transparent));
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--pri);
+}
+
+.sb-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-ic {
+  width: 24px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.sb-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.sb-badge.warn {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+.sb-footer {
+  padding: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.esp-mini {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-size: 12px;
+}
+
+.esp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 6px;
+}
+.esp-dot.online { background: #10b981; box-shadow: 0 0 8px #10b981; }
+.esp-dot.sim { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+.esp-dot.offline { background: #ef4444; }
+
+.sb-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 35;
+  display: none;
+}
+.sb-backdrop.show { display: block; }
+
+/* Main Content Area */
+.workspace {
+  flex: 1;
+  margin-right: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top-header {
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 19px;
+}
+
+.page-heading {
+  min-width: 0;
+}
+
+.page-heading h1 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-heading .crumb {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--pri-soft);
+  color: var(--pri);
+  border: 1px solid color-mix(in srgb, var(--pri) 25%, transparent);
+  cursor: pointer;
+}
+
+.content-wrap {
+  max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
-  padding: 14px 16px 24px;
+  padding: 22px 24px 40px;
 }
-.topbar {
+
+@media (max-width: 980px) {
+  .sidebar { transform: translateX(100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sb-close { display: inline-flex; }
+  .workspace { margin-right: 0; }
+  .menu-btn { display: inline-flex; }
+  .top-header { padding: 0 14px; }
+  .content-wrap { padding: 16px 14px 32px; }
+  .hide-sm { display: none !important; }
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
-.brand {
+
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.brand-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: var(--pri-soft);
-  border: 1px solid var(--line);
+
+.grid-4 {
   display: grid;
-  place-items: center;
-  font-size: 22px;
-}
-h1 { font-size: 20px; margin: 0; font-weight: 800; }
-h2 { font-size: 16px; margin: 0 0 10px; font-weight: 700; }
-h3 { font-size: 14px; margin: 0 0 6px; font-weight: 700; }
-.sub { font-size: 12px; color: var(--muted); }
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin: 12px 0;
-  box-shadow: var(--shadow);
-  transition: transform var(--tr), border-color var(--tr), background var(--tr);
-}
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.dash-split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 1120px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Dashboard Hero Banner */
+.welcome-banner {
+  background: linear-gradient(125deg, var(--pri) 0%, color-mix(in srgb, var(--pri) 62%, #0f172a) 55%, #0f172a 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+  pointer-events: none;
+}
+.wb-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.wb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.wb-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+.wb-sub {
+  font-size: 13.5px;
+  opacity: 0.9;
+  margin: 0;
+}
+.wb-next-card {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 14px 18px;
+  min-width: 240px;
+}
+.wb-next-card small {
+  display: block;
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+.wb-next-card strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 2px;
+}
+
+/* KPI Stat Cards */
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 12px;
+  transition: transform var(--tr), box-shadow var(--tr);
 }
-@media (max-width: 720px) {
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
+.stat-lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 4px 0 2px;
+  line-height: 1.2;
+}
+.stat-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.stat-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.stat-ic.pri { background: var(--pri-soft); color: var(--pri); }
+.stat-ic.good { background: var(--good-soft); color: var(--good); }
+.stat-ic.warn { background: var(--warn-soft); color: var(--warn); }
+.stat-ic.bad { background: var(--bad-soft); color: var(--bad); }
+.stat-ic.sec { background: var(--sec-soft); color: var(--sec); }
+
+/* Smart Compartment Cards */
+.slot-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+}
+.slot-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--pri) 45%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+.slot-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pri), var(--sec));
+}
+.slot-card.empty::before {
+  background: var(--line);
+}
+.slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.slot-med-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.med-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--pri-soft);
+  border: 1px solid color-mix(in srgb, var(--pri) 22%, transparent);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.slot-badge-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pri);
+  text-transform: uppercase;
+}
+.slot-med-name {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+.door-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  white-space: nowrap;
+}
+.door-pill.open {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.slot-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.slot-meta-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.slot-meta-item strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.lvl-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lvl-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lvl-bar {
+  height: 9px;
+  background: var(--bg-elev);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.lvl-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--pri), var(--good));
+  transition: width 0.35s ease;
+}
+.lvl-bar.low > i {
+  background: linear-gradient(90deg, var(--bad), var(--warn));
+}
+
+/* Forms & Buttons */
 .muted { color: var(--muted); font-size: 13px; }
 label {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin: 8px 0 4px;
-  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text-2);
+  margin: 10px 0 5px;
+  font-weight: 700;
 }
 input, select, textarea {
   font: inherit;
+  font-size: 13.5px;
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -152,18 +724,19 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--pri);
   box-shadow: 0 0 0 3px var(--pri-soft);
 }
-.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.row > * { flex: 1; min-width: 120px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > * { flex: 1; min-width: 130px; }
 .row.tight > * { min-width: 0; }
+
 button {
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   border: 1px solid var(--pri);
   background: transparent;
   color: var(--pri);
   border-radius: 11px;
-  padding: 8px 14px;
+  padding: 9px 15px;
   cursor: pointer;
   transition: all var(--tr);
   display: inline-flex;
@@ -173,214 +746,266 @@ button {
 }
 button:hover { background: var(--pri-soft); transform: translateY(-1px); }
 button:active { transform: translateY(0); }
-button.fill { background: var(--pri); color: #fff; }
+button.fill { background: var(--pri); color: #fff; box-shadow: 0 4px 12px var(--pri-glow); }
 button.fill:hover { filter: brightness(1.06); background: var(--pri); }
 button.good { border-color: var(--good); color: var(--good); }
-button.good.fill { background: var(--good); color: #fff; }
+button.good.fill { background: var(--good); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
 button.warn { border-color: var(--warn); color: var(--warn); }
+button.warn:hover { background: var(--warn-soft); }
 button.red { border-color: var(--bad); color: var(--bad); }
 button.red:hover { background: var(--bad-soft); }
-button.ghost { border-color: var(--line); color: var(--muted); }
-button.sm { padding: 5px 10px; font-size: 12.5px; border-radius: 9px; }
+button.ghost { border-color: var(--line); color: var(--text-2); background: var(--bg); }
+button.ghost:hover { border-color: var(--pri); color: var(--pri); }
+button.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
 
-.hero {
-  background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 58%, #07121c));
-  color: #fff;
-  border-radius: 20px;
-  padding: 18px 20px;
-  margin: 12px 0;
-  box-shadow: var(--shadow-lg);
-}
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.hero b { font-size: 20px; display: block; margin-top: 2px; }
-.hero-kpis {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 14px;
-}
-.kpi-box {
-  background: rgba(255, 255, 255, .14);
-  backdrop-filter: blur(6px);
-  border-radius: 12px;
-  padding: 8px 10px;
-  font-size: 12px;
-}
-.kpi-box strong { display: block; font-size: 16px; }
-.bar {
-  height: 9px;
-  background: rgba(255, 255, 255, .25);
-  border-radius: 99px;
-  margin-top: 14px;
-  overflow: hidden;
-}
-.bar > i {
-  display: block;
-  height: 100%;
-  background: #fff;
-  border-radius: 99px;
-  transition: width .35s ease;
-}
-
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+/* Chips & Badges */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0; }
 .chip {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 99px;
-  padding: 4px 13px;
-  font-size: 13px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
-  color: var(--text);
+  color: var(--text-2);
   transition: all var(--tr);
   user-select: none;
 }
-.chip:hover { border-color: var(--pri); }
+.chip:hover { border-color: var(--pri); color: var(--pri); }
 .chip.on { background: var(--pri); color: #fff; border-color: var(--pri); }
 
-.box-slot {
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 13px;
-  background: var(--bg-elev);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-.slot-head {
-  display: flex;
-  justify-content: space-between;
+.tag {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-.door-pill {
+  gap: 4px;
   font-size: 11.5px;
   font-weight: 700;
-  padding: 3px 9px;
   border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  padding: 2px 10px;
+  background: var(--pri-soft);
+  color: var(--pri);
+  margin-inline-end: 4px;
 }
-.door-pill.open {
-  color: var(--warn);
-  border-color: var(--warn);
-  background: var(--warn-soft);
-}
-.weight-box {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-}
-.weight-val { font-size: 15px; font-weight: 800; color: var(--pri); }
+.tag.sec { background: var(--sec-soft); color: var(--sec); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
 
+/* Doses & Timeline */
 .dose {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
 .dose:last-child { border: 0; padding-bottom: 2px; }
 .time {
   font-weight: 800;
-  font-size: 16px;
-  min-width: 58px;
+  font-size: 15px;
+  font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+  min-width: 66px;
   text-align: center;
-  background: var(--bg-elev);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 4px 8px;
+  padding: 6px 8px;
+  color: var(--pri);
 }
-.grow { flex: 1; min-width: 180px; }
+.grow { flex: 1; min-width: 190px; }
 .dose-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
 .st {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   border-radius: 99px;
   padding: 3px 10px;
 }
-.st.taken { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
-.st.skip { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
-.st.late { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+.st.taken { background: var(--good-soft); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); }
+.st.skip { background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+.st.late { background: var(--bad-soft); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
 
-.tag {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 600;
-  border-radius: 99px;
-  padding: 2px 9px;
-  background: var(--pri-soft);
-  color: var(--pri);
-  margin-inline-end: 4px;
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
-.low { color: var(--bad); font-weight: 700; }
-
-.feedback {
-  margin-top: 8px;
-  padding: 9px 12px;
-  border-radius: 11px;
+table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 13px;
+}
+th {
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 700;
+  text-align: right;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: color-mix(in srgb, var(--pri) 3%, transparent); }
+
+/* Weekly Chart Bars */
+.chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 175px;
+  padding: 14px 8px 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.c-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.c-pct {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+.c-track {
+  width: 100%;
+  max-width: 34px;
+  height: 110px;
+  background: var(--bg-elev);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.c-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--pri), var(--sec));
+  border-radius: 8px;
+  transition: height 0.4s ease;
+  min-height: 4px;
+}
+.c-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Feedback & Overdue */
+.feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
   display: none;
 }
 .feedback.show { display: block; }
-.feedback.err { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
-.feedback.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+.feedback.err { background: var(--bad-soft); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+.feedback.ok { background: var(--good-soft); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 40%, transparent); }
+.feedback.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
 
-nav {
+.overdue-banner {
+  border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent);
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+/* Modal */
+.modal-overlay {
   position: fixed;
-  bottom: 0;
-  inset-inline: 0;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
   background: var(--card);
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.22s ease;
+}
+.modal-head {
   display: flex;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-  z-index: 20;
-  box-shadow: 0 -6px 20px rgba(0, 0, 0, .06);
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
 }
-nav button {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  font-size: 11px;
-  color: var(--muted);
-  padding: 5px 4px;
-  border-radius: 10px;
-  flex-direction: column;
-  gap: 2px;
-}
-nav button:hover { background: var(--bg-elev); transform: none; }
-nav button span { font-size: 19px; line-height: 1.1; }
-nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft); }
 
+#alert {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 80;
+}
+#alert .box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.25s ease;
+}
+#alert .big { font-size: 48px; margin-bottom: 8px; }
+
+/* Settings Swatches & Days */
 .sw {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 3px solid transparent;
   padding: 0;
-  flex: 0 0 34px;
-  min-width: 34px;
+  flex: 0 0 36px;
+  min-width: 36px;
 }
-.sw.on { border-color: var(--text); transform: scale(1.08); }
+.sw.on { border-color: var(--text); transform: scale(1.1); }
 .wk { display: flex; gap: 6px; flex-wrap: wrap; }
-.wk button { flex: 1; min-width: 38px; padding: 7px 4px; }
+.wk button { flex: 1; min-width: 40px; padding: 8px 4px; }
 .wk button.on { background: var(--pri); color: #fff; }
 
 .d7 {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 8px 0;
+  margin: 10px 0;
   font-size: 13px;
 }
 .d7 .t {
@@ -394,299 +1019,500 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
 .d7 .t > i {
   display: block;
   height: 100%;
-  background: var(--good);
+  background: linear-gradient(90deg, var(--pri), var(--good));
   border-radius: 99px;
-  transition: width .3s ease;
+  transition: width 0.3s ease;
 }
 
-.overdue-banner {
-  border: 1px solid var(--bad);
-  background: var(--bad-soft);
-  color: var(--bad);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin: 10px 0;
-  font-size: 13px;
-}
+/* Page Views */
+.page-view { display: none; animation: fadeSlide 0.24s ease; }
+.page-view.on { display: block; }
 
-#alert {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 13, 20, .72);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 50;
-}
-#alert .box {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 24px 20px;
-  text-align: center;
-  max-width: 380px;
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-}
-#alert .big { font-size: 46px; margin-bottom: 6px; }
-.v { display: none; animation: fadeIn .2s ease; }
-.v.on { display: block; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @media print {
-  nav, #alert, .no-print { display: none !important; }
-  body { background: #fff; color: #000; padding-bottom: 0; }
+  .sidebar, .top-header, #alert, .modal-overlay, .no-print { display: none !important; }
+  .workspace { margin-right: 0 !important; }
+  body { background: #fff; color: #000; }
   .card { box-shadow: none; break-inside: avoid; }
 }
 </style>
 </head>
 <body>
-<main>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">💊</div>
+
+<div class="sb-backdrop" id="sb-backdrop"></div>
+
+<div class="app-shell">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <div class="sb-icon">🤖</div>
+        <div>
+          <div class="sb-title">Smart Pharmacy</div>
+          <div class="sb-sub">AI & IoT Pill Robot</div>
+        </div>
+      </div>
+      <button class="sb-close" id="sb-close" aria-label="إغلاق القائمة">✕</button>
+    </div>
+
+    <nav class="sb-nav" id="sb-nav"></nav>
+
+    <div class="sb-footer">
+      <div class="esp-mini" id="sb-esp-status"></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <header class="top-header no-print">
+      <div class="header-left">
+        <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة">☰</button>
+        <div class="page-heading">
+          <h1 id="page-title">لوحة التحكم الرئيسية</h1>
+          <div class="crumb" id="page-sub">نظرة شاملة على الأدوية، الجرعات، وحالة الصندوق الذكي</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-chip hide-sm" data-a="tab" data-k="device" id="header-esp-pill">
+          <span class="esp-dot sim"></span> ESP32 Simulation
+        </span>
+        <button class="sm ghost" id="quick-theme" title="تبديل المظهر">🌓 <span class="hide-sm">المظهر</span></button>
+        <button class="sm fill" data-a="open-med-modal">+ إضافة دواء</button>
+        <button class="sm ghost" data-a="notif" title="الإشعارات">🔔</button>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <div id="overdue-box"></div>
+
+      <!-- 1. Dashboard Page -->
+      <section class="page-view on" id="v-dashboard">
+        <div class="welcome-banner" id="dash-hero"></div>
+
+        <div class="chips" id="pf" style="margin-bottom:16px"></div>
+
+        <div class="grid-4" id="dash-kpis" style="margin-bottom:18px"></div>
+
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📦 حالة الخانات الذكية الثلاث (Smart Compartments)</h2>
+              <div class="muted">مراقبة حية للأدوية داخل الصندوق، حالة الأبواب، وقراءات حساس الوزن</div>
+            </div>
+            <div class="row tight no-print" style="flex:0 0 auto">
+              <button class="sm ghost" data-a="tab" data-k="compartments">إدارة الخانات ←</button>
+            </div>
+          </div>
+          <div class="grid-3" id="dash-slots"></div>
+        </div>
+
+        <div class="dash-split">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">💊 جدول جرعات اليوم</h2>
+                <div class="muted" id="today-summary"></div>
+              </div>
+              <button class="sm ghost no-print" data-a="tab" data-k="schedule">الجدول الكامل ←</button>
+            </div>
+            <div id="tl"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">📈 الالتزام الأسبوعي (آخر 7 أيام)</h2>
+                <span class="tag" id="dash-week-badge">0%</span>
+              </div>
+              <div class="chart-bars" id="dash-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">🚨 التنبيهات وحالة النظام</h2>
+              </div>
+              <div id="dash-alerts"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. My Medications & Patients Page -->
+      <section class="page-view" id="v-medications">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💊 قائمة الأدوية المسجلة</h2>
+              <div class="muted">إدارة جميع الأدوية، الجرعات، الخانات المرتبطة، والمخزون المتبقي</div>
+            </div>
+            <div class="row tight" style="flex:0 0 auto">
+              <button class="fill" data-a="open-med-modal">+ إضافة دواء جديد</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom:14px">
+            <input id="med-search" placeholder="🔍 ابحث باسم الدواء أو المريض...">
+            <select id="med-filter-pat" style="max-width:220px"></select>
+          </div>
+
+          <div id="ml"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧑‍⚕️ إدارة المرضى</h2>
+              <div class="muted">إضافة أو تعديل بيانات المرضى ومتابعة أدوية كل مريض</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div style="background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--line)">
+              <h3 id="ptitle" style="margin-top:0">إضافة مريض</h3>
+              <input type="hidden" id="p-id">
+              <label for="p-name">اسم المريض *</label>
+              <input id="p-name" placeholder="مثال: أحمد محمود">
+              <div class="row">
+                <div>
+                  <label for="p-age">السن</label>
+                  <input id="p-age" type="number" inputmode="numeric" min="0" max="130" placeholder="بالسنوات">
+                </div>
+                <div>
+                  <label for="p-phone">رقم للطوارئ</label>
+                  <input id="p-phone" type="tel" placeholder="01xxxxxxxxx">
+                </div>
+              </div>
+              <label for="p-dx">التشخيص</label>
+              <input id="p-dx" placeholder="مثال: ضغط، سكر، التهاب رئوي">
+              <label for="p-notes">ملاحظات (حساسية، تعليمات...)</label>
+              <textarea id="p-notes" rows="2" placeholder="أي تنبيهات طبية أو تعليمات للمرافق"></textarea>
+              <div id="p-fb" class="feedback"></div>
+              <div class="row" style="margin-top:12px">
+                <button class="fill" data-a="savepat">حفظ المريض</button>
+                <button class="ghost" data-a="cancelpat" style="flex:0 0 auto">تفريغ</button>
+              </div>
+            </div>
+            <div id="pl" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Smart Compartments Page -->
+      <section class="page-view" id="v-compartments">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📦 وحدة التحكم في الخانات الذكية الثلاث (Smart Compartments)</h2>
+              <div class="muted">محاكاة فتح الباب وانخفاض الوزن للتأكد من أخذ الجرعة فعلاً (يتطلب ربط حساس الوزن والباب على ESP32 في التنفيذ الفعلي).</div>
+            </div>
+            <div class="row tight no-print" style="flex:0 0 auto">
+              <button class="sm fill" data-a="open-med-modal">+ ربط دواء بخانة</button>
+              <button class="sm ghost" data-a="reset-box">↺ إعادة ضبط أوزان الخانات</button>
+            </div>
+          </div>
+          <div class="grid-3" id="box-slots"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">⚖️ ملخص قراءات الميزان والحالة الميكانيكية</h2>
+          </div>
+          <div class="table-wrap" id="slots-table"></div>
+        </div>
+      </section>
+
+      <!-- 4. Dose Schedule Page -->
+      <section class="page-view" id="v-schedule">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 جدول الجرعات اليومي التفصيلي</h2>
+              <div class="muted">متابعة جميع المواعيد المجدولة لليوم، الجرعات المتأخرة، وتأكيد الاستلام</div>
+            </div>
+            <button class="sm fill" data-a="open-med-modal">+ إضافة موعد دواء</button>
+          </div>
+          <div class="chips" id="sched-pf" style="margin-bottom:12px"></div>
+          <div id="sched-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. AI Insights Page -->
+      <section class="page-view" id="v-ai">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧠 تحليلات وتوصيات الذكاء الاصطناعي (AI Health Insights)</h2>
+              <div class="muted">تحليل ذكي مبني على سجل الجرعات الفعلي، أوقات التأخير، ومستويات المخزون في الخانات</div>
+            </div>
+            <select id="ai-pat-select" style="max-width:220px"></select>
+          </div>
+          <div class="grid-3" id="ai-kpis" style="margin-bottom:16px"></div>
+          <div id="ai-cards" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 6. Medication History Page -->
+      <section class="page-view" id="v-history">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 سجل الالتزام آخر 7 أيام</h2>
+              <div class="muted">تتبع يومي دقيق لنسبة الالتزام وطرق تأكيد تناول الجرعات</div>
+            </div>
+            <div class="row tight no-print" style="flex:0 0 auto">
+              <button class="sm ghost" onclick="window.print()">🖨️ طباعة / حفظ تقرير</button>
+            </div>
+          </div>
+          <label for="lp">اختر المريض</label>
+          <select id="lp" style="max-width:300px"></select>
+          <div id="log-kpis" class="grid-3" style="margin-top:14px"></div>
+          <div id="d7" style="margin-top:14px"></div>
+          <div id="smart-tip" class="feedback show ok" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- 7. Reports & Analytics Page -->
+      <section class="page-view" id="v-reports">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📑 التقارير والتحليلات الطبية (Reports & Analytics)</h2>
+              <div class="muted">إحصائيات شاملة للأدوية، طرق التأكيد (يدوي مقابل حساس الوزن)، وتقرير قابل للطباعة</div>
+            </div>
+            <button class="sm fill no-print" onclick="window.print()">🖨️ تصدير / طباعة التقرير</button>
+          </div>
+          <div class="grid-4" id="rep-kpis" style="margin-bottom:18px"></div>
+          <h3 style="margin:0 0 10px">توزيع الأدوية والالتزام حسب المريض</h3>
+          <div class="table-wrap" id="rep-table"></div>
+        </div>
+      </section>
+
+      <!-- 8. Device Connection Page -->
+      <section class="page-view" id="v-device">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔌 اتصال جهاز ESP32 والهاردوير (IoT Hardware Bridge)</h2>
+              <div class="muted">إعدادات الربط المستقبلي مع متحكم ESP32، حساسات الوزن HX711، وحساسات فتح الأبواب</div>
+            </div>
+            <span class="tag" id="dev-badge">وضع المحاكاة التفاعلية نشط</span>
+          </div>
+
+          <div class="grid-2">
+            <div style="background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--line)">
+              <h3 style="margin-top:0">إعدادات نقطة اتصال ESP32</h3>
+              <label for="esp-ip">عنوان IP أو رابط WebSocket / REST لجهاز ESP32</label>
+              <input id="esp-ip" placeholder="مثال: http://192.168.1.50">
+              <label for="esp-mode">وضع التشغيل</label>
+              <select id="esp-mode">
+                <option value="sim">وضع المحاكاة التفاعلية (Simulation Mode)</option>
+                <option value="wifi">جاهز للاتصال عبر الشبكة المحلية (Local Wi-Fi)</option>
+              </select>
+              <div id="esp-fb" class="feedback"></div>
+              <div class="row" style="margin-top:12px">
+                <button class="fill" data-a="save-esp">حفظ إعدادات الجهاز</button>
+                <button class="ghost" data-a="ping-esp">اختبار الاتصال</button>
+              </div>
+            </div>
+
+            <div style="background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--line)">
+              <h3 style="margin-top:0">حالة الحساسات والمشغلات (Hardware Telemetry)</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;font-size:13px">
+                <div class="row tight" style="justify-content:space-between;padding:8px 10px;background:var(--card);border-radius:10px;border:1px solid var(--line)">
+                  <span>حساسات الوزن (3x Load Cell + HX711)</span>
+                  <span class="tag good">معايرة جاهزة</span>
+                </div>
+                <div class="row tight" style="justify-content:space-between;padding:8px 10px;background:var(--card);border-radius:10px;border:1px solid var(--line)">
+                  <span>حساسات الأبواب المغناطيسية (Reed Switches)</span>
+                  <span class="tag good">متصلة</span>
+                </div>
+                <div class="row tight" style="justify-content:space-between;padding:8px 10px;background:var(--card);border-radius:10px;border:1px solid var(--line)">
+                  <span>الإنذار الصوتي والضوئي (Buzzer + LEDs)</span>
+                  <span class="tag">مزامنة مع التطبيق</span>
+                </div>
+                <div class="row tight" style="justify-content:space-between;padding:8px 10px;background:var(--card);border-radius:10px;border:1px solid var(--line)">
+                  <span>مؤقت التأخر الذكي (5 دقائق)</span>
+                  <span class="tag sec">مفعّل</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Settings Page -->
+      <section class="page-view" id="v-settings">
+        <div class="grid-2" style="margin-bottom:18px">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px">🎨 لون الهوية والمظهر</h2>
+            <div class="row" id="sw" style="flex-wrap:wrap;margin-bottom:10px"></div>
+            <label for="s-mode">وضع العرض</label>
+            <select id="s-mode">
+              <option value="auto">تلقائي حسب النظام</option>
+              <option value="light">فاتح (Light Mode)</option>
+              <option value="dark">داكن (Dark Mode)</option>
+            </select>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px">🔔 التنبيهات ومؤقت التأخر (5 دقائق)</h2>
+            <label for="s-snooze">مدة التأجيل اليدوي</label>
+            <select id="s-snooze">
+              <option value="5">5 دقائق</option>
+              <option value="10">10 دقائق</option>
+              <option value="15">15 دقيقة</option>
+              <option value="30">30 دقيقة</option>
+            </select>
+            <label><input type="checkbox" id="s-overdue5" style="width:auto"> إرسال تنبيه عاجل تلقائياً إذا لم يُؤخذ الدواء بعد 5 دقائق من الإنذار</label>
+            <label><input type="checkbox" id="s-sound" style="width:auto"> صوت الجرس</label>
+            <label><input type="checkbox" id="s-vib" style="width:auto"> اهتزاز الجهاز</label>
+            <div class="row" style="margin-top:12px">
+              <button data-a="notif">🔔 تفعيل إشعارات المتصفح</button>
+              <button class="fill" data-a="test">تجربة التنبيه الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:8px">💾 النسخ الاحتياطي واستعادة البيانات</h2>
+          <p class="muted" style="margin-top:0">انسخ النص واحتفظ به، أو الصقه هنا لاسترجاع البيانات.</p>
+          <textarea id="bk" rows="4" placeholder='{"patients":[...],"meds":[...]}'></textarea>
+          <div id="bk-fb" class="feedback"></div>
+          <div class="row" style="margin-top:10px">
+            <button data-a="exp">تصدير البيانات</button>
+            <button data-a="imp">استيراد البيانات</button>
+            <button class="red" data-a="wipe">إعادة ضبط المصنع</button>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:14px">
+          ملاحظة هامة: تنبيهات المتصفح والصوت تعمل طالما الصفحة مفتوحة (أو عبر خدمة خلفية/Backend في النسخة الإنتاجية)، وربط الصندوق الذكي والميزان والروبوت هو محاكاة تفاعلية في الواجهة حتى توصيل الهاردوير الفعلي. التطبيق للمتابعة والتذكير ولا يغني عن استشارة الطبيب.
+        </p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Medication Add/Edit Modal -->
+<div class="modal-overlay" id="med-modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="card-title" id="mtitle" style="margin:0">💊 إضافة دواء</h2>
+      <button class="sm ghost" data-a="close-med-modal" aria-label="إغلاق">✕</button>
+    </div>
+
+    <input type="hidden" id="m-id">
+    <div class="row">
       <div>
-        <h1>منبه الدواء برو</h1>
-        <div class="sub">متابعة الجرعات + محاكاة مجسم الصندوق الذكي (3 خانات وميزان)</div>
+        <label for="m-pid">المريض</label>
+        <select id="m-pid"></select>
       </div>
-    </div>
-    <div class="row tight no-print" style="flex:0 0 auto">
-      <button class="sm ghost" id="quick-theme" title="تبديل الوضع الليلي والنهاري">🌓 المظهر</button>
-      <button class="sm" data-a="notif">🔔 الإشعارات</button>
-    </div>
-  </header>
-
-  <div id="overdue-box"></div>
-
-  <!-- تبويب اليوم -->
-  <section class="v on" id="v-today">
-    <div class="chips" id="pf"></div>
-    <div class="hero" id="hero"></div>
-
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <div>
-          <h2 style="margin:0">📦 مجسم الصندوق الذكي (3 خانات)</h2>
-          <div class="muted">محاكاة فتح الباب وانخفاض الوزن للتأكد من أخذ الجرعة فعلاً (يتطلب ربط حساس الوزن والباب على ESP32 في التنفيذ الفعلي).</div>
-        </div>
-        <button class="sm ghost no-print" data-a="reset-box">إعادة ضبط أوزان الخانات</button>
-      </div>
-      <div class="grid-3" id="box-slots" style="margin-top:12px"></div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2 style="margin:0">جرعات اليوم</h2>
-        <span class="muted" id="today-summary"></span>
-      </div>
-      <div id="tl" style="margin-top:6px"></div>
-    </div>
-  </section>
-
-  <!-- تبويب المرضى -->
-  <section class="v" id="v-pat">
-    <div class="card">
-      <h2 id="ptitle">إضافة مريض</h2>
-      <input type="hidden" id="p-id">
-      <label for="p-name">اسم المريض *</label>
-      <input id="p-name" placeholder="مثال: أحمد محمود">
-      <div class="row">
-        <div>
-          <label for="p-age">السن</label>
-          <input id="p-age" type="number" inputmode="numeric" min="0" max="130" placeholder="بالسنوات">
-        </div>
-        <div>
-          <label for="p-phone">رقم للطوارئ</label>
-          <input id="p-phone" type="tel" placeholder="01xxxxxxxxx">
-        </div>
-      </div>
-      <label for="p-dx">التشخيص</label>
-      <input id="p-dx" placeholder="مثال: ضغط، سكر، التهاب رئوي">
-      <label for="p-notes">ملاحظات (حساسية، تعليمات...)</label>
-      <textarea id="p-notes" rows="2" placeholder="أي تنبيهات طبية أو تعليمات للمرافق"></textarea>
-      <div id="p-fb" class="feedback"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="fill" data-a="savepat">حفظ المريض</button>
-        <button class="ghost" data-a="cancelpat" style="flex:0 0 auto">تفريغ</button>
-      </div>
-    </div>
-    <div id="pl"></div>
-  </section>
-
-  <!-- تبويب الأدوية -->
-  <section class="v" id="v-med">
-    <div class="card">
-      <h2 id="mtitle">إضافة دواء</h2>
-      <input type="hidden" id="m-id">
-      <div class="row">
-        <div>
-          <label for="m-pid">المريض</label>
-          <select id="m-pid"></select>
-        </div>
-        <div>
-          <label for="m-slot">خانة الصندوق الذكي</label>
-          <select id="m-slot">
-            <option value="">بدون ربط بخانة</option>
-            <option value="1">الخانة 1</option>
-            <option value="2">الخانة 2</option>
-            <option value="3">الخانة 3</option>
-          </select>
-        </div>
-      </div>
-      <label for="m-name">اسم الدواء *</label>
-      <input id="m-name" placeholder="مثال: باراسيتامول">
-      <div class="row">
-        <div>
-          <label for="m-dose">الجرعة</label>
-          <input id="m-dose" placeholder="500 مجم / ملعقة">
-        </div>
-        <div>
-          <label for="m-form">الشكل</label>
-          <select id="m-form">
-            <option>قرص</option><option>كبسولة</option><option>شراب</option>
-            <option>حقنة</option><option>نقط</option><option>بخاخ</option>
-            <option>كريم/مرهم</option><option>أخرى</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="m-t">مواعيد الجرعات *</label>
-      <div class="row">
-        <input id="m-t" type="time" value="08:00">
-        <button data-a="addt" style="flex:0 0 auto">+ إضافة موعد</button>
-      </div>
-      <div class="chips" id="m-times"></div>
-
-      <label>أيام الأسبوع *</label>
-      <div class="wk" id="m-days"></div>
-
-      <div class="row">
-        <div>
-          <label for="m-start">من تاريخ</label>
-          <input id="m-start" type="date">
-        </div>
-        <div>
-          <label for="m-end">إلى تاريخ (اختياري)</label>
-          <input id="m-end" type="date">
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="m-food">مع الأكل</label>
-          <select id="m-food">
-            <option value="">لا يهم</option>
-            <option>قبل الأكل</option>
-            <option>بعد الأكل</option>
-            <option>مع الأكل</option>
-            <option>على الريق</option>
-          </select>
-        </div>
-        <div>
-          <label for="m-stock">المخزون (عدد الوحدات)</label>
-          <input id="m-stock" type="number" inputmode="numeric" min="0" placeholder="مثال: 20">
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="m-wt-init">الوزن الابتدائي في الخانة (جرام)</label>
-          <input id="m-wt-init" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 25.0">
-        </div>
-        <div>
-          <label for="m-wt-pill">نقص الوزن المتوقع للجرعة (جرام)</label>
-          <input id="m-wt-pill" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 1.5">
-        </div>
-      </div>
-
-      <label for="m-note">ملاحظات</label>
-      <input id="m-note" placeholder="تعليمات إضافية">
-      <div id="m-fb" class="feedback"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="fill" data-a="savemed">حفظ الدواء</button>
-        <button class="ghost" data-a="cancelmed" style="flex:0 0 auto">تفريغ</button>
-      </div>
-    </div>
-    <div id="ml"></div>
-  </section>
-
-  <!-- تبويب السجل -->
-  <section class="v" id="v-log">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2 style="margin:0">الالتزام آخر 7 أيام</h2>
-        <button class="sm ghost no-print" onclick="window.print()">🖨️ طباعة / حفظ تقرير</button>
-      </div>
-      <label for="lp">اختر المريض</label>
-      <select id="lp"></select>
-      <div id="log-kpis" class="grid-3" style="margin-top:12px"></div>
-      <div id="d7" style="margin-top:12px"></div>
-      <div id="smart-tip" class="feedback show ok" style="margin-top:12px"></div>
-    </div>
-  </section>
-
-  <!-- تبويب الإعدادات -->
-  <section class="v" id="v-set">
-    <div class="card">
-      <h2>لون التطبيق والمظهر</h2>
-      <div class="row" id="sw" style="flex-wrap:wrap"></div>
-      <label for="s-mode">المظهر</label>
-      <select id="s-mode">
-        <option value="auto">تلقائي حسب النظام</option>
-        <option value="light">فاتح</option>
-        <option value="dark">داكن</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <h2>التنبيهات ومؤقت التأخر (5 دقائق)</h2>
-      <label for="s-snooze">مدة التأجيل اليدوي</label>
-      <select id="s-snooze">
-        <option value="5">5 دقائق</option>
-        <option value="10">10 دقائق</option>
-        <option value="15">15 دقيقة</option>
-        <option value="30">30 دقيقة</option>
-      </select>
-      <label><input type="checkbox" id="s-overdue5" style="width:auto"> إرسال تنبيه عاجل تلقائياً إذا لم يُؤخذ الدواء بعد 5 دقائق من الإنذار</label>
-      <label><input type="checkbox" id="s-sound" style="width:auto"> صوت الجرس</label>
-      <label><input type="checkbox" id="s-vib" style="width:auto"> اهتزاز الجهاز</label>
-      <div class="row" style="margin-top:10px">
-        <button data-a="notif">🔔 تفعيل إشعارات المتصفح</button>
-        <button data-a="test">تجربة التنبيه الآن</button>
+      <div>
+        <label for="m-slot">خانة الصندوق الذكي</label>
+        <select id="m-slot">
+          <option value="">بدون ربط بخانة</option>
+          <option value="1">الخانة 1</option>
+          <option value="2">الخانة 2</option>
+          <option value="3">الخانة 3</option>
+        </select>
       </div>
     </div>
 
-    <div class="card">
-      <h2>نسخة احتياطية</h2>
-      <p class="muted">انسخ النص واحتفظ به، أو الصقه هنا لاسترجاع البيانات.</p>
-      <textarea id="bk" rows="4" placeholder='{"patients":[...],"meds":[...]}'></textarea>
-      <div id="bk-fb" class="feedback"></div>
-      <div class="row" style="margin-top:8px">
-        <button data-a="exp">تصدير البيانات</button>
-        <button data-a="imp">استيراد البيانات</button>
-        <button class="red" data-a="wipe">إعادة ضبط المصنع</button>
+    <label for="m-name">اسم الدواء *</label>
+    <input id="m-name" placeholder="مثال: باراسيتامول">
+
+    <div class="row">
+      <div>
+        <label for="m-dose">الجرعة</label>
+        <input id="m-dose" placeholder="500 مجم / ملعقة">
+      </div>
+      <div>
+        <label for="m-form">الشكل</label>
+        <select id="m-form">
+          <option>قرص</option><option>كبسولة</option><option>شراب</option>
+          <option>حقنة</option><option>نقط</option><option>بخاخ</option>
+          <option>كريم/مرهم</option><option>أخرى</option>
+        </select>
       </div>
     </div>
 
-    <p class="muted">
-      ملاحظة هامة: تنبيهات المتصفح والصوت تعمل طالما الصفحة مفتوحة (أو عبر خدمة خلفية/Backend في النسخة الإنتاجية)، وربط الصندوق الذكي والميزان والروبوت هو محاكاة تفاعلية في الواجهة حتى توصيل الهاردوير الفعلي. التطبيق للمتابعة والتذكير ولا يغني عن استشارة الطبيب.
-    </p>
-  </section>
-</main>
+    <label for="m-t">مواعيد الجرعات *</label>
+    <div class="row">
+      <input id="m-t" type="time" value="08:00">
+      <button type="button" data-a="addt" style="flex:0 0 auto">+ إضافة موعد</button>
+    </div>
+    <div class="chips" id="m-times"></div>
 
-<nav id="nav" aria-label="التنقل الرئيسي"></nav>
+    <label>أيام الأسبوع *</label>
+    <div class="wk" id="m-days"></div>
 
+    <div class="row">
+      <div>
+        <label for="m-start">من تاريخ</label>
+        <input id="m-start" type="date">
+      </div>
+      <div>
+        <label for="m-end">إلى تاريخ (اختياري)</label>
+        <input id="m-end" type="date">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="m-food">مع الأكل</label>
+        <select id="m-food">
+          <option value="">لا يهم</option>
+          <option>قبل الأكل</option>
+          <option>بعد الأكل</option>
+          <option>مع الأكل</option>
+          <option>على الريق</option>
+        </select>
+      </div>
+      <div>
+        <label for="m-stock">المخزون (عدد الوحدات)</label>
+        <input id="m-stock" type="number" inputmode="numeric" min="0" placeholder="مثال: 20">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="m-wt-init">الوزن الابتدائي في الخانة (جرام)</label>
+        <input id="m-wt-init" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 25.0">
+      </div>
+      <div>
+        <label for="m-wt-pill">نقص الوزن المتوقع للجرعة (جرام)</label>
+        <input id="m-wt-pill" type="number" inputmode="decimal" min="0" step="0.1" placeholder="مثال: 1.5">
+      </div>
+    </div>
+
+    <label for="m-note">ملاحظات</label>
+    <input id="m-note" placeholder="تعليمات إضافية">
+    <div id="m-fb" class="feedback"></div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="fill" data-a="savemed">حفظ الدواء</button>
+      <button class="ghost" data-a="cancelmed" style="flex:0 0 auto">تفريغ</button>
+      <button class="ghost" data-a="close-med-modal" style="flex:0 0 auto">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Alarm Dialog -->
 <div id="alert" role="dialog" aria-modal="true" aria-labelledby="aT">
   <div class="box">
     <div class="big">⏰💊</div>
-    <h2 id="aT"></h2>
+    <h2 id="aT" style="margin:0 0 6px"></h2>
     <p id="aD" class="muted"></p>
     <p id="aW" class="muted" style="font-size:12px"></p>
-    <div class="row" style="margin-top:14px">
+    <div class="row" style="margin-top:16px">
       <button class="fill good" data-a="atake">تم أخذ الجرعة ✓</button>
       <button data-a="asnz">تأجيل</button>
     </div>
@@ -702,7 +1528,30 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
   const uid = () => Math.random().toString(36).slice(2, 9);
   const DAYS = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];
   const DN = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-  const ACC = ["#0f9aa6", "#7c5cff", "#2f7de1", "#e0457b", "#e8772e", "#2e9e5b"];
+  const ACC = ["#0d9488", "#2563eb", "#7c3aed", "#e11d48", "#ea580c", "#16a34a"];
+  const FORM_ICONS = {
+    "قرص": "💊",
+    "كبسولة": "💊",
+    "شراب": "🧴",
+    "حقنة": "💉",
+    "نقط": "💧",
+    "بخاخ": "🌬️",
+    "كريم/مرهم": "🧴",
+    "أخرى": "🩺"
+  };
+
+  const PAGES = [
+    { id: "dashboard", sec: "نظرة عامة", icon: "📊", label: "Dashboard", title: "لوحة التحكم الرئيسية", sub: "نظرة شاملة على الأدوية، الجرعات، وحالة الصندوق الذكي" },
+    { id: "medications", sec: "الإدارة الطبية", icon: "💊", label: "My Medications", title: "الأدوية والمرضى", sub: "إدارة قائمة الأدوية، الجرعات، وملفات المرضى" },
+    { id: "compartments", sec: "الإدارة الطبية", icon: "📦", label: "Smart Compartments", title: "الخانات الذكية الثلاث", sub: "مراقبة الأوزان، حالة الأبواب، ومحاكاة سحب الجرعات" },
+    { id: "schedule", sec: "الإدارة الطبية", icon: "📅", label: "Dose Schedule", title: "جدول الجرعات", sub: "متابعة مواعيد الجرعات اليومية وتأكيد تناولها" },
+    { id: "ai", sec: "الذكاء والتحليلات", icon: "🧠", label: "AI Insights", title: "تحليلات الذكاء الاصطناعي", sub: "توصيات ذكية لتحسين الالتزام وتنبيهات المخزون" },
+    { id: "history", sec: "الذكاء والتحليلات", icon: "🕒", label: "Medication History", title: "سجل الالتزام (7 أيام)", sub: "مراجعة تاريخ الجرعات المأخوذة والفائتة" },
+    { id: "reports", sec: "الذكاء والتحليلات", icon: "📑", label: "Reports & Analytics", title: "التقارير والتحليلات", sub: "إحصائيات شاملة وتقارير قابلة للطباعة" },
+    { id: "device", sec: "النظام والعتاد", icon: "🔌", label: "Device Connection", title: "اتصال ESP32 والعتاد", sub: "حالة الربط مع الصندوق الذكي وحساسات الوزن" },
+    { id: "settings", sec: "النظام والعتاد", icon: "⚙️", label: "Settings", title: "الإعدادات والنسخ الاحتياطي", sub: "تخصيص المظهر، التنبيهات، واستعادة البيانات" }
+  ];
+
   const DEFAULT_SLOTS = [
     { slot: 1, name: "الخانة 1", doorOpen: false, currentWeight: 30, initialWeight: 30 },
     { slot: 2, name: "الخانة 2", doorOpen: false, currentWeight: 25, initialWeight: 25 },
@@ -714,7 +1563,9 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     snooze: 10,
     overdue5: true,
     sound: true,
-    vib: true
+    vib: true,
+    espIp: "http://192.168.1.50",
+    espMode: "sim"
   };
 
   let db = {
@@ -738,7 +1589,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     base.meds = Array.isArray(raw.meds) ? raw.meds.filter(m => m && m.id && m.name && Array.isArray(m.times) && m.times.length) : [];
     base.log = (raw.log && typeof raw.log === "object" && !Array.isArray(raw.log)) ? raw.log : {};
     base.set = Object.assign({}, DEFAULT_SET, (raw.set && typeof raw.set === "object") ? raw.set : {});
-    if (!ACC.includes(base.set.accent) && !/^#[0-9a-fA-F]{6}$/.test(base.set.accent || "")) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(base.set.accent || "")) {
       base.set.accent = ACC[0];
     }
     if (!["auto", "light", "dark"].includes(base.set.mode)) base.set.mode = "auto";
@@ -779,7 +1630,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
   const pat = id => db.patients.find(p => p.id === id);
   const slotObj = n => db.slots.find(s => s.slot === +n);
 
-  let tab = "today";
+  let tab = "dashboard";
   let cur = "all";
   let ftimes = [];
   let fdays = new Set([0, 1, 2, 3, 4, 5, 6]);
@@ -789,6 +1640,21 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
   let overdue5Sent = new Set();
   let ringer = null;
   let armed = null;
+
+  function openSidebar() {
+    $("#sidebar").classList.add("open");
+    $("#sb-backdrop").classList.add("show");
+  }
+  function closeSidebar() {
+    $("#sidebar").classList.remove("open");
+    $("#sb-backdrop").classList.remove("show");
+  }
+  function openMedModal() {
+    $("#med-modal").classList.add("open");
+  }
+  function closeMedModal() {
+    $("#med-modal").classList.remove("open");
+  }
 
   function showFeedback(selector, msg, type = "err") {
     const el = $(selector);
@@ -850,7 +1716,6 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       }
     }
 
-    // إزالة الجرعة من التنبيهات المعلقة إذا تم تسجيلها
     pend = pend.filter(item => !(item.m.id === mid && item.t === t));
     delete snz[mid + "|" + t];
     save();
@@ -870,7 +1735,6 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       render();
     }, 1800);
 
-    // إذا كان هناك جرعة لليوم مرتبطة بهذه الخانة ولم تُؤخذ بعد، نؤكدها عبر تغيّر الوزن
     if (linkedMed) {
       const now = new Date();
       const todayDoses = doses(now, "all").filter(x => x.m.id === linkedMed.id && !getLogEntry(now, x.m, x.t));
@@ -896,37 +1760,121 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     }, 2000);
   }
 
-  function renderSlots() {
-    const el = $("#box-slots");
-    if (!el) return;
-    el.innerHTML = db.slots.map(sl => {
+  function buildSlotCardsHtml() {
+    const now = new Date();
+    const curHm = hm(now);
+    return db.slots.map(sl => {
       const med = db.meds.find(m => +m.slot === sl.slot);
       const patient = med ? pat(med.pid) : null;
-      const delta = Math.max(0, +(sl.initialWeight - sl.currentWeight).toFixed(2));
+      const pct = sl.initialWeight > 0 ? Math.min(100, Math.max(0, Math.round((sl.currentWeight / sl.initialWeight) * 100))) : 0;
+      const nextTime = med && Array.isArray(med.times)
+        ? (med.times.find(t => t >= curHm) || med.times[0] || "—")
+        : "—";
+      const icon = med ? (FORM_ICONS[med.form] || "💊") : "📭";
+      const slotStatus = !med
+        ? "فارغة / غير مربوطة"
+        : sl.currentWeight <= 0
+          ? "تحتاج إعادة تعبئة"
+          : pct <= 25
+            ? "مخزون منخفض"
+            : "نشطة وجاهزة";
+
       return `
-        <div class="box-slot">
+        <div class="slot-card ${med ? "" : "empty"}">
           <div>
-            <div class="slot-head">
-              <b>${esc(sl.name)}</b>
-              <span class="door-pill ${sl.doorOpen ? "open" : ""}">${sl.doorOpen ? "🔓 الباب مفتوح" : "🔒 الباب مغلق"}</span>
+            <div class="slot-top">
+              <div class="slot-med-head">
+                <div class="med-avatar">${icon}</div>
+                <div>
+                  <span class="slot-badge-num">${esc(sl.name)} • ${slotStatus}</span>
+                  <h3 class="slot-med-name">${med ? esc(med.name) : "خانة غير مخصصة"}</h3>
+                  <div class="muted" style="font-size:12px">${med ? `${esc(med.dose || "")} ${esc(med.form || "")}${patient ? ` • ${esc(patient.name)}` : ""}` : "اربط دواء من صفحة الأدوية"}</div>
+                </div>
+              </div>
+              <span class="door-pill ${sl.doorOpen ? "open" : ""}">${sl.doorOpen ? "🔓 مفتوح" : "🔒 مغلق"}</span>
             </div>
-            <div class="muted" style="margin-top:4px">
-              ${med ? `<b>${esc(med.name)}</b> (${esc(patient ? patient.name : "")})` : "لا يوجد دواء مربوط بهذه الخانة"}
+
+            <div class="slot-meta-grid" style="margin-top:12px">
+              <div class="slot-meta-item">
+                <span>موعد الجرعة</span>
+                <strong>⏰ ${nextTime}</strong>
+              </div>
+              <div class="slot-meta-item">
+                <span>الجرعة المحددة</span>
+                <strong>${med && med.dose ? esc(med.dose) : "—"}</strong>
+              </div>
+              <div class="slot-meta-item">
+                <span>الوزن الابتدائي</span>
+                <strong>${sl.initialWeight} جم</strong>
+              </div>
+              <div class="slot-meta-item">
+                <span>الوزن الحالي</span>
+                <strong style="color:var(--pri)">${sl.currentWeight} جم</strong>
+              </div>
             </div>
           </div>
-          <div class="weight-box">
-            <div class="row tight" style="justify-content:space-between">
-              <span class="muted">الوزن الحالي:</span>
-              <span class="weight-val">${sl.currentWeight} جم</span>
+
+          <div class="lvl-wrap">
+            <div class="lvl-head">
+              <span class="muted">مؤشر مستوى الدواء</span>
+              <span>${pct}%</span>
             </div>
-            <div class="muted" style="font-size:11.5px">
-              ابتدائي: ${sl.initialWeight} جم • انخفاض مسجّل: ${delta} جم
+            <div class="lvl-bar ${pct <= 25 ? "low" : ""}">
+              <i style="width:${pct}%"></i>
             </div>
           </div>
-          <div class="row tight">
+
+          <div class="row tight no-print">
             <button class="sm good fill" data-a="sim-take" data-k="${sl.slot}" title="محاكاة فتح الباب + نقص الوزن">⚖️ أخذ جرعة</button>
             <button class="sm warn" data-a="sim-door" data-k="${sl.slot}" title="فتح الباب فقط بدون نقص وزن">🚪 فتح فقط</button>
           </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function buildDoseListHtml(list, now, curHm) {
+    if (!list.length) {
+      return '<p class="muted" style="margin:8px 0">لا توجد جرعات مجدولة لهذا الاختيار اليوم.</p>';
+    }
+    return list.map(({ m, t }) => {
+      const entry = getLogEntry(now, m, t);
+      const status = typeof entry === "string" ? entry : (entry && entry.status) || null;
+      const method = (entry && typeof entry === "object" && entry.method) ? entry.method : "";
+      const p = pat(m.pid) || {};
+      const isLate = !status && t < curHm;
+      const slotBadge = m.slot ? `<span class="tag">خانة ${m.slot}</span>` : "";
+
+      let actionHtml = "";
+      if (status) {
+        const stLabel = status === "taken" ? "تم الأخذ ✓" : "تم التخطي";
+        actionHtml = `
+          <span class="st ${status}">${stLabel}</span>
+          ${method ? `<span class="muted" style="font-size:11.5px">(${esc(method)})</span>` : ""}
+          <button class="sm ghost" data-a="undo" data-m="${m.id}" data-t="${t}" title="تراجع">↩ تراجع</button>
+        `;
+      } else {
+        actionHtml = `
+          ${isLate ? `<span class="st late">متأخرة</span>` : ""}
+          <button class="sm fill good" data-a="take" data-m="${m.id}" data-t="${t}">تم</button>
+          <button class="sm warn" data-a="skip" data-m="${m.id}" data-t="${t}">تخطي</button>
+        `;
+      }
+
+      return `
+        <div class="dose">
+          <span class="time">${t}</span>
+          <div class="grow">
+            <b>${esc(m.name)}</b> <span class="muted">${esc(m.dose)} ${esc(m.form)}</span>
+            <br>
+            <span class="muted">
+              ${cur === "all" && p.name ? `<span class="tag sec">${esc(p.name)}</span>` : ""}
+              ${slotBadge}
+              ${m.food ? esc(m.food) : ""}
+              ${m.note ? ` • ${esc(m.note)}` : ""}
+            </span>
+          </div>
+          <div class="dose-actions no-print">${actionHtml}</div>
         </div>
       `;
     }).join("");
@@ -964,39 +1912,74 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     if (db.set.mode === "auto") document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", db.set.mode);
 
-    document.querySelectorAll(".v").forEach(v => v.classList.toggle("on", v.id === "v-" + tab));
+    // Update page header & active view
+    const activePage = PAGES.find(p => p.id === tab) || PAGES[0];
+    $("#page-title").textContent = activePage.title;
+    $("#page-sub").textContent = activePage.sub;
+    document.querySelectorAll(".page-view").forEach(v => v.classList.toggle("on", v.id === "v-" + tab));
 
-    $("#nav").innerHTML = [
-      ["today", "📅", "اليوم"],
-      ["pat", "🧑‍⚕️", "المرضى"],
-      ["med", "💊", "الأدوية"],
-      ["log", "📊", "السجل"],
-      ["set", "⚙️", "الإعدادات"]
-    ].map(([k, ic, lbl]) => `
-      <button class="${tab === k ? "on" : ""}" data-a="tab" data-k="${k}">
-        <span>${ic}</span>${lbl}
-      </button>
-    `).join("");
+    // Sidebar navigation
+    const now = new Date();
+    const curHm = hm(now);
+    const todayAll = doses(now, "all");
+    const pendingToday = todayAll.filter(x => !getLogEntry(now, x.m, x.t)).length;
 
+    let lastSec = "";
+    $("#sb-nav").innerHTML = PAGES.map(p => {
+      const secHtml = p.sec !== lastSec ? `<div class="sb-section-lbl">${p.sec}</div>` : "";
+      lastSec = p.sec;
+      let badge = "";
+      if (p.id === "medications") badge = `<span class="sb-badge">${db.meds.length}</span>`;
+      if (p.id === "schedule" && pendingToday > 0) badge = `<span class="sb-badge warn">${pendingToday}</span>`;
+      return `
+        ${secHtml}
+        <button class="sb-item ${tab === p.id ? "on" : ""}" data-a="tab" data-k="${p.id}">
+          <span class="sb-item-left"><span class="sb-ic">${p.icon}</span><span>${p.label}</span></span>
+          ${badge}
+        </button>
+      `;
+    }).join("");
+
+    // ESP32 status indicators
+    const isWifi = db.set.espMode === "wifi";
+    $("#sb-esp-status").innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <strong style="color:#fff"><span class="esp-dot ${isWifi ? "online" : "sim"}"></span>ESP32 Controller</strong>
+        <span style="font-size:11px;color:#94a3b8">${isWifi ? "Wi-Fi Ready" : "Simulation"}</span>
+      </div>
+      <div style="color:#94a3b8;font-size:11px">3 Load Cells • Reed Doors • 5m Timer</div>
+    `;
+    $("#header-esp-pill").innerHTML = `<span class="esp-dot ${isWifi ? "online" : "sim"}"></span> ${isWifi ? "ESP32 Ready" : "ESP32 Simulation"}`;
+
+    // Populate patient selects
     const opts = db.patients.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
     const mp = $("#m-pid").value;
     const lp = $("#lp").value;
+    const aip = $("#ai-pat-select").value;
+    const mfp = $("#med-filter-pat").value;
+
     $("#m-pid").innerHTML = opts;
     $("#lp").innerHTML = opts;
+    $("#ai-pat-select").innerHTML = opts;
+    $("#med-filter-pat").innerHTML = `<option value="all">جميع المرضى (${db.patients.length})</option>` + opts;
+
     if (mp && db.patients.some(p => p.id === mp)) $("#m-pid").value = mp;
     if (lp && db.patients.some(p => p.id === lp)) $("#lp").value = lp;
+    if (aip && db.patients.some(p => p.id === aip)) $("#ai-pat-select").value = aip;
+    if (mfp && (mfp === "all" || db.patients.some(p => p.id === mfp))) $("#med-filter-pat").value = mfp;
 
     renderOverdueBanner();
 
-    // Today view
-    $("#pf").innerHTML = [
+    // Patient filter chips
+    const filterChipsHtml = [
       `<span class="chip ${cur === "all" ? "on" : ""}" data-a="pf" data-k="all">الكل</span>`
     ].concat(
       db.patients.map(p => `<span class="chip ${cur === p.id ? "on" : ""}" data-a="pf" data-k="${p.id}">${esc(p.name)}</span>`)
     ).join("");
+    $("#pf").innerHTML = filterChipsHtml;
+    $("#sched-pf").innerHTML = filterChipsHtml;
 
-    const now = new Date();
-    const curHm = hm(now);
+    // Today calculations
     const all = doses(now, cur);
     const takenCount = all.filter(x => {
       const e = getLogEntry(now, x.m, x.t);
@@ -1007,123 +1990,226 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     const missedCount = all.filter(x => x.t < curHm && !getLogEntry(now, x.m, x.t)).length;
     const pct = all.length ? Math.round(takenCount * 100 / all.length) : 0;
 
-    $("#hero").innerHTML = `
-      <div class="hero-top">
+    // Dashboard Hero
+    const activePatObj = cur !== "all" ? pat(cur) : db.patients[0];
+    const greetName = activePatObj ? activePatObj.name : "المستخدم";
+    $("#dash-hero").innerHTML = `
+      <div class="wb-grid">
         <div>
-          <div>${DN[now.getDay()]} — ${dk(now)}</div>
+          <div class="wb-pill">🤖 AI Smart Pharmacy & Pill Sorting Robot</div>
+          <h2 class="wb-title">مرحباً بك، ${esc(greetName)} 👋</h2>
+          <p class="wb-sub">${DN[now.getDay()]} — ${dk(now)} • متابعة ذكية للجرعات وحالة الخانات الثلاث في الوقت الفعلي</p>
+        </div>
+        <div class="wb-next-card">
+          <small>الجرعة القادمة</small>
           ${nx
-            ? `الجرعة القادمة<b>${esc(nx.m.name)} • الساعة ${nx.t}${cur === "all" ? ` (${esc((pat(nx.m.pid) || {}).name || "")})` : ""}</b>`
-            : (all.length ? "<b>✅ لا توجد جرعات قادمة متبقية اليوم</b>" : "<b>لا توجد جرعات مجدولة اليوم</b>")
+            ? `<strong>${esc(nx.m.name)} (${nx.t})</strong><small>${cur === "all" ? esc((pat(nx.m.pid) || {}).name || "") : esc(nx.m.dose || "")}</small>`
+            : (all.length ? "<strong>✅ اكتملت جرعات اليوم</strong><small>لا توجد مواعيد متبقية</small>" : "<strong>لا توجد جرعات مجدولة</strong><small>أضف دواء للبدء</small>")
           }
         </div>
-        <span style="font-size:13px;opacity:.92">الالتزام اليوم: <b>${pct}%</b></span>
       </div>
-      <div class="hero-kpis">
-        <div class="kpi-box">تم أخذها<strong>${takenCount} / ${all.length}</strong></div>
-        <div class="kpi-box">القادمة<strong>${nx ? nx.t : "—"}</strong></div>
-        <div class="kpi-box">فائتة/متأخرة<strong>${missedCount}</strong></div>
-      </div>
-      <div class="bar"><i style="width:${all.length ? doneOrSkipCount * 100 / all.length : 0}%"></i></div>
     `;
 
-    renderSlots();
+    // Dashboard 4 KPIs
+    $("#dash-kpis").innerHTML = `
+      <div class="stat-card">
+        <div>
+          <div class="stat-lbl">الأدوية المسجلة</div>
+          <div class="stat-val">${db.meds.length}</div>
+          <div class="stat-sub">${db.patients.length} ${db.patients.length === 1 ? "مريض" : "مرضى"}</div>
+        </div>
+        <div class="stat-ic sec">💊</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-lbl">الجرعات المأخوذة اليوم</div>
+          <div class="stat-val">${takenCount} / ${all.length}</div>
+          <div class="stat-sub">تمت معالجة ${doneOrSkipCount} جرعة</div>
+        </div>
+        <div class="stat-ic good">✓</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-lbl">نسبة الالتزام اليومي</div>
+          <div class="stat-val">${pct}%</div>
+          <div class="stat-sub">${pct >= 80 ? "أداء ممتاز" : "يحتاج متابعة"}</div>
+        </div>
+        <div class="stat-ic pri">📈</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-lbl">جرعات متأخرة / فائتة</div>
+          <div class="stat-val" style="color:${missedCount > 0 ? "var(--bad)" : "inherit"}">${missedCount}</div>
+          <div class="stat-sub">${missedCount > 0 ? "تتطلب انتباهاً فورياً" : "لا يوجد تأخير"}</div>
+        </div>
+        <div class="stat-ic ${missedCount > 0 ? "bad" : "warn"}">⏰</div>
+      </div>
+    `;
 
+    // Slots cards (both Dashboard & Smart Compartments page)
+    const slotsCards = buildSlotCardsHtml();
+    $("#dash-slots").innerHTML = slotsCards;
+    $("#box-slots").innerHTML = slotsCards;
+
+    // Slots Table on Compartments Page
+    $("#slots-table").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>الخانة</th>
+            <th>الدواء المرتبط</th>
+            <th>المريض</th>
+            <th>الوزن الابتدائي</th>
+            <th>الوزن الحالي</th>
+            <th>الاستهلاك المسجل</th>
+            <th>حالة الباب</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${db.slots.map(sl => {
+            const med = db.meds.find(m => +m.slot === sl.slot);
+            const pt = med ? pat(med.pid) : null;
+            const delta = Math.max(0, +(sl.initialWeight - sl.currentWeight).toFixed(2));
+            return `
+              <tr>
+                <td><b>${esc(sl.name)}</b></td>
+                <td>${med ? esc(med.name) : '<span class="muted">غير مربوطة</span>'}</td>
+                <td>${pt ? esc(pt.name) : "—"}</td>
+                <td>${sl.initialWeight} جم</td>
+                <td><b style="color:var(--pri)">${sl.currentWeight} جم</b></td>
+                <td>${delta} جم</td>
+                <td>${sl.doorOpen ? '<span class="tag warn">🔓 مفتوح</span>' : '<span class="tag good">🔒 مغلق</span>'}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+
+    // Today & Schedule Dose Lists
     $("#today-summary").textContent = `${doneOrSkipCount} من ${all.length} جرعة معالجة`;
-    $("#tl").innerHTML = all.length ? all.map(({ m, t }) => {
-      const entry = getLogEntry(now, m, t);
-      const status = typeof entry === "string" ? entry : (entry && entry.status) || null;
-      const method = (entry && typeof entry === "object" && entry.method) ? entry.method : "";
-      const p = pat(m.pid) || {};
-      const isLate = !status && t < curHm;
-      const slotBadge = m.slot ? `<span class="tag">خانة ${m.slot}</span>` : "";
+    const doseListHtml = buildDoseListHtml(all, now, curHm);
+    $("#tl").innerHTML = doseListHtml;
+    $("#sched-list").innerHTML = doseListHtml;
 
-      let actionHtml = "";
-      if (status) {
-        const stLabel = status === "taken" ? "تم الأخذ ✓" : "تم التخطي";
-        actionHtml = `
-          <span class="st ${status}">${stLabel}</span>
-          ${method ? `<span class="muted" style="font-size:11.5px">(${esc(method)})</span>` : ""}
-          <button class="sm ghost" data-a="undo" data-m="${m.id}" data-t="${t}" title="تراجع">↩ تراجع</button>
-        `;
-      } else {
-        actionHtml = `
-          ${isLate ? `<span class="st late">متأخرة</span>` : ""}
-          <button class="sm fill good" data-a="take" data-m="${m.id}" data-t="${t}">تم</button>
-          <button class="sm warn" data-a="skip" data-m="${m.id}" data-t="${t}">تخطي</button>
-        `;
-      }
-
-      return `
-        <div class="dose">
-          <span class="time">${t}</span>
-          <div class="grow">
-            <b>${esc(m.name)}</b> <span class="muted">${esc(m.dose)} ${esc(m.form)}</span>
-            <br>
-            <span class="muted">
-              ${cur === "all" && p.name ? `<span class="tag">${esc(p.name)}</span>` : ""}
-              ${slotBadge}
-              ${m.food ? esc(m.food) : ""}
-              ${m.note ? ` • ${esc(m.note)}` : ""}
-            </span>
-          </div>
-          <div class="dose-actions">${actionHtml}</div>
+    // Dashboard Weekly Chart & Alerts
+    let chartHtml = "";
+    let wExp = 0;
+    let wTak = 0;
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dd = doses(d, cur);
+      const tk = dd.filter(x => {
+        const e = getLogEntry(d, x.m, x.t);
+        return (typeof e === "string" ? e : e && e.status) === "taken";
+      }).length;
+      wExp += dd.length;
+      wTak += tk;
+      const pDay = dd.length ? Math.round((tk * 100) / dd.length) : 0;
+      const lbl = i === 0 ? "اليوم" : DAYS[d.getDay()];
+      chartHtml += `
+        <div class="c-col" title="${DN[d.getDay()]}: ${tk}/${dd.length}">
+          <span class="c-pct">${pDay}%</span>
+          <div class="c-track"><i class="c-fill" style="height:${pDay}%"></i></div>
+          <span class="c-lbl">${lbl}</span>
         </div>
       `;
-    }).join("") : '<p class="muted">لا توجد جرعات مجدولة لهذا الاختيار اليوم.</p>';
+    }
+    const wPct = wExp ? Math.round((wTak * 100) / wExp) : 0;
+    $("#dash-chart").innerHTML = chartHtml;
+    $("#dash-week-badge").textContent = `${wPct}% التزام أسبوعي`;
 
-    // Patients view
+    // Dashboard Alerts Box
+    const lowMeds = db.meds.filter(m => m.stock !== "" && m.stock != null && +m.stock <= 5);
+    const alertItems = [];
+    if (missedCount > 0) {
+      alertItems.push(`<div class="feedback show err" style="margin:0 0 8px">⚠️ يوجد ${missedCount} جرعة متأخرة أو فائتة اليوم تحتاج إلى تأكيد.</div>`);
+    }
+    lowMeds.forEach(m => {
+      alertItems.push(`<div class="feedback show warn" style="margin:0 0 8px">📦 مخزون <b>${esc(m.name)}</b> منخفض (${esc(m.stock)} وحدات متبقية).</div>`);
+    });
+    if (!alertItems.length) {
+      alertItems.push(`<div class="feedback show ok" style="margin:0">✅ جميع المؤشرات مستقرة ولا توجد تنبيهات حرجة حالياً.</div>`);
+    }
+    $("#dash-alerts").innerHTML = alertItems.join("");
+
+    // Patients List
     $("#pl").innerHTML = db.patients.map(p => {
       const medCount = db.meds.filter(m => m.pid === p.id).length;
       return `
-        <div class="card">
-          <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px">
+          <div class="row tight" style="justify-content:space-between;align-items:flex-start">
             <div>
               <b>${esc(p.name)}</b> ${p.age ? `<span class="muted">(${esc(p.age)} سنة)</span>` : ""}
               <div style="margin-top:4px">
                 ${p.dx ? `<span class="tag">${esc(p.dx)}</span>` : ""}
-                <span class="muted">${medCount} ${medCount === 1 ? "دواء" : "أدوية"}</span>
+                <span class="tag sec">${medCount} ${medCount === 1 ? "دواء" : "أدوية"}</span>
               </div>
               ${p.notes ? `<p class="muted" style="margin:6px 0 0">📝 ${esc(p.notes)}</p>` : ""}
-              ${p.phone ? `<p style="margin:6px 0 0"><a href="tel:${esc(p.phone)}" style="color:var(--pri);font-weight:600">📞 ${esc(p.phone)}</a></p>` : ""}
+              ${p.phone ? `<p style="margin:6px 0 0"><a href="tel:${esc(p.phone)}" style="color:var(--pri);font-weight:700;text-decoration:none">📞 ${esc(p.phone)}</a></p>` : ""}
             </div>
-          </div>
-          <div class="row" style="margin-top:10px">
-            <button class="sm" data-a="epat" data-k="${p.id}">تعديل</button>
-            <button class="sm red" data-a="dpat" data-k="${p.id}">${armed === "p" + p.id ? "تأكيد الحذف؟" : "حذف"}</button>
+            <div class="row tight" style="flex:0 0 auto">
+              <button class="sm" data-a="epat" data-k="${p.id}">تعديل</button>
+              <button class="sm red" data-a="dpat" data-k="${p.id}">${armed === "p" + p.id ? "تأكيد؟" : "حذف"}</button>
+            </div>
           </div>
         </div>
       `;
     }).join("");
 
-    // Meds view
-    $("#ml").innerHTML = db.meds.length ? db.meds.map(m => {
-      const low = m.stock !== "" && m.stock != null && +m.stock <= 5;
-      const pName = (pat(m.pid) || {}).name || "مريض";
-      const daysTxt = m.days && m.days.length < 7
-        ? m.days.map(d => DN[d]).join("، ")
-        : "يومياً";
-      const wtTxt = (m.wtInit !== "" && m.wtInit != null)
-        ? ` • وزن ابتدائي: ${m.wtInit} جم${m.wtPill ? ` (جرعة: ${m.wtPill} جم)` : ""}`
-        : "";
-      return `
-        <div class="card">
-          <span class="tag">${esc(pName)}</span>
-          ${m.slot ? `<span class="tag">خانة ${m.slot}</span>` : ""}
-          <b>${esc(m.name)}</b> <span class="muted">${esc(m.dose)} ${esc(m.form)}</span>
-          <br>
-          <span class="muted">⏰ ${(m.times || []).join(" • ")} — ${daysTxt}</span>
-          ${(m.start || m.end) ? `<br><span class="muted">📅 ${m.start ? esc(m.start) : "البداية"} ← ${m.end ? esc(m.end) : "مستمر"}</span>` : ""}
-          ${(m.food || wtTxt) ? `<br><span class="muted">${esc(m.food)}${esc(wtTxt)}</span>` : ""}
-          ${m.stock !== "" && m.stock != null ? `<br><span class="${low ? "low" : "muted"}">المخزون: ${esc(m.stock)}${low ? " ⚠️ قارب على الانتهاء" : ""}</span>` : ""}
-          ${m.note ? `<br><span class="muted">📝 ${esc(m.note)}</span>` : ""}
-          <div class="row" style="margin-top:10px">
-            <button class="sm" data-a="emed" data-k="${m.id}">تعديل</button>
-            <button class="sm red" data-a="dmed" data-k="${m.id}">${armed === "m" + m.id ? "تأكيد الحذف؟" : "حذف"}</button>
-          </div>
-        </div>
-      `;
-    }).join("") : '<p class="muted">لا توجد أدوية مضافة بعد.</p>';
+    // Medications List (with search & patient filter)
+    const searchQ = ($("#med-search").value || "").trim().toLowerCase();
+    const patFilter = $("#med-filter-pat").value || "all";
+    const filteredMeds = db.meds.filter(m => {
+      if (patFilter !== "all" && m.pid !== patFilter) return false;
+      if (!searchQ) return true;
+      const pName = ((pat(m.pid) || {}).name || "").toLowerCase();
+      return m.name.toLowerCase().includes(searchQ) || pName.includes(searchQ);
+    });
 
+    $("#ml").innerHTML = filteredMeds.length ? `
+      <div class="grid-2">
+        ${filteredMeds.map(m => {
+          const low = m.stock !== "" && m.stock != null && +m.stock <= 5;
+          const pName = (pat(m.pid) || {}).name || "مريض";
+          const daysTxt = m.days && m.days.length < 7 ? m.days.map(d => DN[d]).join("، ") : "يومياً";
+          const wtTxt = (m.wtInit !== "" && m.wtInit != null)
+            ? `وزن ابتدائي: ${m.wtInit} جم${m.wtPill ? ` (جرعة: ${m.wtPill} جم)` : ""}`
+            : "";
+          const icon = FORM_ICONS[m.form] || "💊";
+          return `
+            <div style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+              <div>
+                <div class="row tight" style="justify-content:space-between;align-items:flex-start">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div class="med-avatar" style="width:40px;height:40px;font-size:19px">${icon}</div>
+                    <div>
+                      <b>${esc(m.name)}</b> <span class="muted">${esc(m.dose)} ${esc(m.form)}</span>
+                      <div style="margin-top:3px">
+                        <span class="tag sec">${esc(pName)}</span>
+                        ${m.slot ? `<span class="tag">خانة ${m.slot}</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="muted" style="margin-top:8px">⏰ ${(m.times || []).join(" • ")} — ${daysTxt}</div>
+                ${(m.start || m.end) ? `<div class="muted">📅 ${m.start ? esc(m.start) : "البداية"} ← ${m.end ? esc(m.end) : "مستمر"}</div>` : ""}
+                ${(m.food || wtTxt) ? `<div class="muted">${esc(m.food)}${m.food && wtTxt ? " • " : ""}${esc(wtTxt)}</div>` : ""}
+                ${m.stock !== "" && m.stock != null ? `<div style="margin-top:4px;font-weight:700;color:${low ? "var(--bad)" : "var(--muted)"}">المخزون: ${esc(m.stock)}${low ? " ⚠️ قارب على الانتهاء" : ""}</div>` : ""}
+                ${m.note ? `<div class="muted">📝 ${esc(m.note)}</div>` : ""}
+              </div>
+              <div class="row tight" style="margin-top:4px">
+                <button class="sm" data-a="emed" data-k="${m.id}">تعديل</button>
+                <button class="sm red" data-a="dmed" data-k="${m.id}">${armed === "m" + m.id ? "تأكيد الحذف؟" : "حذف"}</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    ` : '<p class="muted">لا توجد أدوية مطابقة للبحث أو لم تتم إضافة أدوية بعد.</p>';
+
+    // Modal times & days
     $("#m-times").innerHTML = ftimes.map((t, i) => `
       <span class="chip on" data-a="rmt" data-k="${i}">${t} ✕</span>
     `).join("");
@@ -1132,7 +2218,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       <button type="button" class="${fdays.has(i) ? "on" : ""}" data-a="tday" data-k="${i}">${d}</button>
     `).join("");
 
-    // Log view
+    // History view
     const logPid = $("#lp").value || (db.patients[0] && db.patients[0].id) || "";
     let logHtml = "";
     let totalExpected = 0;
@@ -1151,17 +2237,17 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       const dayLabel = i === 0 ? "اليوم" : (i === 1 ? "أمس" : DN[d.getDay()]);
       logHtml += `
         <div class="d7">
-          <span style="width:74px;font-weight:600">${dayLabel}</span>
+          <span style="width:78px;font-weight:700">${dayLabel}</span>
           <div class="t"><i style="width:${pc}%"></i></div>
-          <span style="width:82px;text-align:left">${dayDoses.length ? `${takenN}/${dayDoses.length} (${pc}%)` : "—"}</span>
+          <span style="width:88px;text-align:left;font-weight:700">${dayDoses.length ? `${takenN}/${dayDoses.length} (${pc}%)` : "—"}</span>
         </div>
       `;
     }
     const overallPct = totalExpected ? Math.round(totalTaken * 100 / totalExpected) : 0;
     $("#log-kpis").innerHTML = `
-      <div class="weight-box"><span class="muted">الجرعات المأخوذة</span><div class="weight-val">${totalTaken} / ${totalExpected}</div></div>
-      <div class="weight-box"><span class="muted">نسبة الالتزام الأسبوعي</span><div class="weight-val">${overallPct}%</div></div>
-      <div class="weight-box"><span class="muted">الأدوية المسجّلة</span><div class="weight-val">${db.meds.filter(m => m.pid === logPid).length}</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">الجرعات المأخوذة</div><div class="stat-val">${totalTaken} / ${totalExpected}</div></div><div class="stat-ic good">✓</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">نسبة الالتزام الأسبوعي</div><div class="stat-val">${overallPct}%</div></div><div class="stat-ic pri">📊</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">الأدوية المسجّلة</div><div class="stat-val">${db.meds.filter(m => m.pid === logPid).length}</div></div><div class="stat-ic sec">💊</div></div>
     `;
     $("#d7").innerHTML = logHtml;
     $("#smart-tip").textContent = !totalExpected
@@ -1169,6 +2255,124 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       : overallPct >= 85
         ? `🌟 ممتاز! نسبة الالتزام خلال آخر 7 أيام ${overallPct}% — استمرار رائع على مواعيد العلاج.`
         : `💡 نسبة الالتزام خلال آخر 7 أيام ${overallPct}%. يُنصح بتفعيل إشعارات المتصفح وتنبيه الـ 5 دقائق لرفع الالتزام.`;
+
+    // AI Insights Page
+    const aiPid = $("#ai-pat-select").value || (db.patients[0] && db.patients[0].id) || "";
+    const aiPat = pat(aiPid) || { name: "المريض" };
+    const aiMeds = db.meds.filter(m => m.pid === aiPid);
+    let aiExp = 0, aiTak = 0, sensorVerified = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      doses(d, aiPid).forEach(x => {
+        aiExp++;
+        const e = getLogEntry(d, x.m, x.t);
+        const st = typeof e === "string" ? e : e && e.status;
+        if (st === "taken") {
+          aiTak++;
+          if (e && typeof e === "object" && e.method && e.method.includes("ميزان")) sensorVerified++;
+        }
+      });
+    }
+    const aiScore = aiExp ? Math.round((aiTak * 100) / aiExp) : 100;
+    $("#ai-kpis").innerHTML = `
+      <div class="stat-card"><div><div class="stat-lbl">مؤشر الالتزام الذكي</div><div class="stat-val">${aiScore}%</div><div class="stat-sub">للمريض ${esc(aiPat.name)}</div></div><div class="stat-ic pri">🧠</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">تأكيد عبر حساس الوزن</div><div class="stat-val">${sensorVerified}</div><div class="stat-sub">من أصل ${aiTak} جرعة مأخوذة</div></div><div class="stat-ic good">⚖️</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">الأدوية المربوطة بالروبوت</div><div class="stat-val">${aiMeds.filter(m => m.slot).length} / ${aiMeds.length}</div><div class="stat-sub">خانات نشطة</div></div><div class="stat-ic sec">🤖</div></div>
+    `;
+    const aiInsights = [
+      {
+        title: "تقييم الالتزام العلاجي",
+        tag: aiScore >= 85 ? "مستقر" : "يحتاج تحسين",
+        cls: aiScore >= 85 ? "good" : "warn",
+        text: !aiExp
+          ? `لا توجد جرعات مجدولة حالياً للمريض ${esc(aiPat.name)}. أضف جدول الأدوية ليبدأ التحليل الذكي.`
+          : aiScore >= 85
+            ? `يحقق ${esc(aiPat.name)} التزاماً مرتفعاً بنسبة ${aiScore}% خلال آخر 7 أيام. استمر في استخدام التنبيه الصوتي للحفاظ على انتظام الجرعات.`
+            : `نسبة الالتزام الحالية ${aiScore}%. يُنصح بربط الأدوية الأساسية بخانات الصندوق الذكي لتفعيل التحقق بالوزن والتنبيه التلقائي بعد 5 دقائق.`
+      },
+      {
+        title: "توصية إدارة المخزون والخانات",
+        tag: "تحليل المخزون",
+        cls: "sec",
+        text: aiMeds.some(m => m.stock !== "" && +m.stock <= 5)
+          ? `يوجد دواء أو أكثر بمخزون منخفض (5 وحدات أو أقل). يُنصح بإعادة تعبئة الخانات وتحديث الوزن الابتدائي.`
+          : `مستويات المخزون المسجلة للمريض ${esc(aiPat.name)} كافية حالياً. تأكد من معايرة الوزن الابتدائي عند إضافة عبوات جديدة.`
+      }
+    ];
+    $("#ai-cards").innerHTML = aiInsights.map(item => `
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px">
+        <div class="row tight" style="justify-content:space-between;margin-bottom:8px">
+          <b>${item.title}</b>
+          <span class="tag ${item.cls}">${item.tag}</span>
+        </div>
+        <p class="muted" style="margin:0">${item.text}</p>
+      </div>
+    `).join("");
+
+    // Reports & Analytics Page
+    let all7Exp = 0, all7Tak = 0, all7Sensor = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      doses(d, "all").forEach(x => {
+        all7Exp++;
+        const e = getLogEntry(d, x.m, x.t);
+        const st = typeof e === "string" ? e : e && e.status;
+        if (st === "taken") {
+          all7Tak++;
+          if (e && typeof e === "object" && e.method && e.method.includes("ميزان")) all7Sensor++;
+        }
+      });
+    }
+    $("#rep-kpis").innerHTML = `
+      <div class="stat-card"><div><div class="stat-lbl">إجمالي المرضى</div><div class="stat-val">${db.patients.length}</div></div><div class="stat-ic sec">🧑‍⚕️</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">إجمالي الأدوية</div><div class="stat-val">${db.meds.length}</div></div><div class="stat-ic pri">💊</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">جرعات الأسبوع المأخوذة</div><div class="stat-val">${all7Tak} / ${all7Exp}</div></div><div class="stat-ic good">✓</div></div>
+      <div class="stat-card"><div><div class="stat-lbl">تحقق الميزان الذكي</div><div class="stat-val">${all7Sensor}</div></div><div class="stat-ic warn">⚖️</div></div>
+    `;
+    $("#rep-table").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>المريض</th>
+            <th>التشخيص</th>
+            <th>عدد الأدوية</th>
+            <th>جرعات 7 أيام</th>
+            <th>نسبة الالتزام</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${db.patients.map(p => {
+            let pe = 0, pt = 0;
+            for (let i = 0; i < 7; i++) {
+              const d = new Date();
+              d.setDate(d.getDate() - i);
+              doses(d, p.id).forEach(x => {
+                pe++;
+                const e = getLogEntry(d, x.m, x.t);
+                if ((typeof e === "string" ? e : e && e.status) === "taken") pt++;
+              });
+            }
+            const pp = pe ? Math.round((pt * 100) / pe) : 0;
+            return `
+              <tr>
+                <td><b>${esc(p.name)}</b></td>
+                <td>${p.dx ? esc(p.dx) : "—"}</td>
+                <td>${db.meds.filter(m => m.pid === p.id).length}</td>
+                <td>${pt} / ${pe}</td>
+                <td><span class="tag ${pp >= 80 ? "good" : "warn"}">${pp}%</span></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+
+    // Device Connection inputs
+    $("#esp-ip").value = db.set.espIp || "http://192.168.1.50";
+    $("#esp-mode").value = db.set.espMode || "sim";
+    $("#dev-badge").textContent = db.set.espMode === "wifi" ? "جاهز للربط مع ESP32" : "وضع المحاكاة التفاعلية نشط";
 
     // Settings view
     $("#sw").innerHTML = ACC.map(c => `
@@ -1252,7 +2456,6 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
         notify("💊 موعد الدواء", `${pName ? pName + ": " : ""}${m.name} (${t})`);
       }
 
-      // تنبيه التأخر بعد 5 دقائق من موعد الجرعة إذا لم تُؤخذ
       const [hh, mm] = t.split(":").map(Number);
       if (
         db.set.overdue5 &&
@@ -1300,7 +2503,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     $("#m-t").value = "08:00";
     ftimes = [];
     fdays = new Set([0, 1, 2, 3, 4, 5, 6]);
-    $("#mtitle").textContent = "إضافة دواء";
+    $("#mtitle").textContent = "💊 إضافة دواء";
     clearFeedback("#m-fb");
   }
 
@@ -1311,6 +2514,11 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     $("#ptitle").textContent = "إضافة مريض";
     clearFeedback("#p-fb");
   }
+
+  // Mobile sidebar toggles
+  $("#menu-btn").addEventListener("click", openSidebar);
+  $("#sb-close").addEventListener("click", closeSidebar);
+  $("#sb-backdrop").addEventListener("click", closeSidebar);
 
   $("#quick-theme").addEventListener("click", () => {
     const order = ["auto", "light", "dark"];
@@ -1329,6 +2537,15 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
 
     if (a === "tab") {
       tab = k;
+      closeSidebar();
+    } else if (a === "open-med-modal") {
+      resetMed();
+      openMedModal();
+      render();
+      return;
+    } else if (a === "close-med-modal") {
+      closeMedModal();
+      return;
     } else if (a === "pf") {
       cur = k;
     } else if (a === "take") {
@@ -1402,7 +2619,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       $("#p-dx").value = p.dx || "";
       $("#p-notes").value = p.notes || "";
       $("#ptitle").textContent = "تعديل مريض";
-      scrollTo({ top: 0, behavior: "smooth" });
+      $("#p-name").scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (a === "dpat") {
       if (armed === "p" + k) {
         db.patients = db.patients.filter(p => p.id !== k);
@@ -1463,7 +2680,6 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
         note: $("#m-note").value.trim()
       };
 
-      // تحديث وزن الخانة المرتبطة إذا تم إدخال وزن ابتدائي
       if (medObj.slot && wtInitRaw !== "") {
         const sl = slotObj(medObj.slot);
         if (sl) {
@@ -1478,7 +2694,7 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
 
       resetMed();
       save();
-      showFeedback("#m-fb", "تم حفظ الدواء بنجاح.", "ok");
+      closeMedModal();
       try {
         if ("Notification" in window && Notification.permission === "default") {
           Notification.requestPermission();
@@ -1503,8 +2719,8 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       $("#m-wt-init").value = m.wtInit ?? "";
       $("#m-wt-pill").value = m.wtPill ?? "";
       $("#m-note").value = m.note || "";
-      $("#mtitle").textContent = "تعديل دواء";
-      scrollTo({ top: 0, behavior: "smooth" });
+      $("#mtitle").textContent = "✏️ تعديل دواء";
+      openMedModal();
     } else if (a === "dmed") {
       if (armed === "m" + k) {
         db.meds = db.meds.filter(m => m.id !== k);
@@ -1514,21 +2730,27 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
       } else {
         armed = "m" + k;
       }
+    } else if (a === "save-esp") {
+      db.set.espIp = $("#esp-ip").value.trim() || "http://192.168.1.50";
+      db.set.espMode = $("#esp-mode").value;
+      save();
+      showFeedback("#esp-fb", "تم حفظ إعدادات الربط مع ESP32 بنجاح.", "ok");
+    } else if (a === "ping-esp") {
+      showFeedback("#esp-fb", `وضع المحاكاة التفاعلية جاهز للعمل على العنوان ${$("#esp-ip").value || "http://192.168.1.50"} عند توصيل الهاردوير.`, "ok");
+      return;
     } else if (a === "acc") {
       db.set.accent = k;
       save();
     } else if (a === "notif") {
       try {
         if (!("Notification" in window)) {
-          btn.textContent = "غير مدعوم في هذا المتصفح";
+          alert("الإشعارات غير مدعومة في هذا المتصفح.");
           return;
         }
         Notification.requestPermission().then(res => {
-          btn.textContent = res === "granted" ? "🔔 الإشعارات مفعّلة" : "الإشعارات غير مسموحة";
+          if (res === "granted") notify("🔔 تم تفعيل الإشعارات", "ستصلك تنبيهات مواعيد الأدوية وتأخر الـ 5 دقائق.");
         });
-      } catch (x) {
-        btn.textContent = "غير مدعوم هنا";
-      }
+      } catch (x) {}
       return;
     } else if (a === "test") {
       const m = db.meds[0] || { id: "demo-med", pid: db.patients[0].id, slot: "1", name: "دواء تجريبي", dose: "500 مجم", form: "قرص", food: "" };
@@ -1594,6 +2816,9 @@ nav button.on { color: var(--pri); font-weight: 700; background: var(--pri-soft)
     render();
   });
 
+  $("#med-search").oninput = render;
+  $("#med-filter-pat").onchange = render;
+  $("#ai-pat-select").onchange = render;
   $("#s-mode").onchange = e => { db.set.mode = e.target.value; save(); render(); };
   $("#s-snooze").onchange = e => { db.set.snooze = +e.target.value; save(); };
   $("#s-overdue5").onchange = e => { db.set.overdue5 = e.target.checked; save(); };

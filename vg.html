@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =====================================================================
+       SECTION 1: HTML STRUCTURE & METADATA (PC EXPERT - index.html)
+       ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC EXPERT — Intelligent Computer Diagnostic & Troubleshooting Expert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+
+  <!-- =====================================================================
+       SECTION 2: CSS STYLES (DESIGN SYSTEM, PALETTE, LAYOUT & COMPONENTS)
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-main: #080D18;
+      --bg-sidebar: #0B1220;
+      --bg-card: #111C2E;
+      --bg-panel: #17243A;
+      --bg-elevated: #1C2B43;
+      --border-subtle: #26364D;
+      --text-main: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --navy: #14213D;
+      --indigo: #4F46E5;
+      --blue: #3B82F6;
+      --light-blue: #60A5FA;
+      --sky: #38BDF8;
+      --cyan: #06B6D4;
+      --teal: #14B8A6;
+      --emerald: #10B981;
+      --soft-green: #34D399;
+      --purple: #8B5CF6;
+      --soft-violet: #A78BFA;
+      --pink: #EC4899;
+      --soft-pink: #F472B6;
+      --rose: #F43F5E;
+      --orange: #F59E0B;
+      --amber: #FBBF24;
+      --red: #EF4444;
+      --crimson: #DC2626;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --shadow-glow: 0 0 24px rgba(56, 189, 248, 0.14);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --sidebar-width: 276px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.09), transparent 42%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: auto, auto, auto, 32px 32px, 32px 32px;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #0D1628 0%, var(--bg-sidebar) 55%, #090E1A 100%);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1000;
+      transition: transform 0.28s ease;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(20, 33, 61, 0.92), rgba(79, 70, 229, 0.22));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #38BDF8, #A78BFA, #FBBF24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .mobile-close-btn {
+      display: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-list {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .nav-item {
+      --nav-color: var(--sky);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: rgba(23, 36, 58, 0.45);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-item .nav-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--nav-color) 16%, transparent);
+      color: var(--nav-color);
+      border: 1px solid color-mix(in srgb, var(--nav-color) 35%, transparent);
+      transition: var(--transition);
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+      background: color-mix(in srgb, var(--nav-color) 13%, var(--bg-panel));
+      border-color: color-mix(in srgb, var(--nav-color) 45%, transparent);
+      transform: translateX(3px);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--nav-color) 20%, transparent);
+    }
+
+    .nav-item.active {
+      color: #FFFFFF;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--nav-color) 28%, var(--bg-elevated)), rgba(28, 43, 67, 0.92));
+      border-color: var(--nav-color);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--nav-color) 28%, transparent);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: var(--nav-color);
+      color: #080D18;
+      border-color: var(--nav-color);
+    }
+
+    /* 8 Distinct Sidebar Navigation Colors */
+    .nav-item[data-page="dashboard"] { --nav-color: #38BDF8; }
+    .nav-item[data-page="new-diagnosis"] { --nav-color: #10B981; }
+    .nav-item[data-page="assessment"] { --nav-color: #F97316; }
+    .nav-item[data-page="results"] { --nav-color: #8B5CF6; }
+    .nav-item[data-page="knowledge-base"] { --nav-color: #06B6D4; }
+    .nav-item[data-page="history"] { --nav-color: #F59E0B; }
+    .nav-item[data-page="architecture"] { --nav-color: #6366F1; }
+    .nav-item[data-page="about"] { --nav-color: #EC4899; }
+
+    .sidebar-footer {
+      padding: 14px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(8, 13, 24, 0.65);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .storage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--soft-green);
+      font-weight: 600;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: linear-gradient(90deg, rgba(20, 33, 61, 0.95), rgba(76, 29, 149, 0.42), rgba(11, 18, 32, 0.96));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(251, 191, 36, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+    }
+
+    .header-page-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .date-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(17, 28, 46, 0.85);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .content-container {
+      padding: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageFadeIn 0.28s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Numbers */
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(96, 165, 250, 0.42);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 92% 20%, rgba(139, 92, 246, 0.28), transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.2), transparent 45%),
+        linear-gradient(125deg, #132242 0%, #1B274C 48%, #2A1B4E 100%);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--soft-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #7DD3FC 50%, #FDE68A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3B82F6, #06B6D4);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981, #14B8A6);
+      color: #052E16;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #8B5CF6, #EC4899);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #F59E0B, #FBBF24);
+      color: #1E1B08;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost {
+      background: rgba(28, 43, 67, 0.85);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--sky);
+      background: var(--bg-elevated);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      --accent: var(--blue);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--bg-card)), var(--bg-card) 72%);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .stat-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 255px;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(38, 54, 77, 0.65);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(28, 43, 67, 0.45);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-confirmed {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--soft-green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-possible {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-insufficient {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+
+    .badge-nomatch {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    /* Category Grid (Page 2) */
+    .general-diag-banner {
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      --cat-color: var(--blue);
+      background: linear-gradient(160deg, color-mix(in srgb, var(--cat-color) 11%, var(--bg-card)), var(--bg-card) 65%);
+      border: 1px solid color-mix(in srgb, var(--cat-color) 38%, var(--border-subtle));
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cat-color);
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--cat-color) 22%, transparent);
+    }
+
+    .cat-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cat-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--cat-color) 18%, transparent);
+      color: var(--cat-color);
+      border: 1px solid color-mix(in srgb, var(--cat-color) 42%, transparent);
+    }
+
+    .cat-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cat-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .cat-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .cat-rules-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cat-color);
+    }
+
+    /* Assessment Page (Page 3) */
+    .assessment-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .progress-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-panel);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.36), rgba(49, 46, 129, 0.28), var(--bg-card));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .q-id-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .q-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .answer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .answer-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.ans-yes {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--soft-green);
+    }
+
+    .answer-btn.ans-yes.selected, .answer-btn.ans-yes:hover {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      border-color: #34D399;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .answer-btn.ans-no {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+    }
+
+    .answer-btn.ans-no.selected, .answer-btn.ans-no:hover {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #FFFFFF;
+      border-color: #F87171;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .answer-btn.ans-unsure {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+    }
+
+    .answer-btn.ans-unsure.selected, .answer-btn.ans-unsure:hover {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #090D16;
+      border-color: #FBBF24;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .q-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-panel {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .review-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .q-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .q-chip.answered-yes { border-color: #10B981; color: var(--soft-green); background: rgba(16, 185, 129, 0.12); }
+    .q-chip.answered-no { border-color: #EF4444; color: #FCA5A5; background: rgba(239, 68, 68, 0.12); }
+    .q-chip.answered-unsure { border-color: #F59E0B; color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .q-chip.current { outline: 2px solid var(--sky); }
+
+    /* Results Page (Page 4) */
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .safety-box {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #FECACA;
+    }
+
+    .condition-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .condition-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+    }
+
+    /* Knowledge Base (Page 5) */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+
+    .rule-card {
+      --rule-color: var(--blue);
+      background: var(--bg-card);
+      border: 1px solid color-mix(in srgb, var(--rule-color) 35%, var(--border-subtle));
+      border-left: 4px solid var(--rule-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .rule-header {
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      background: rgba(23, 36, 58, 0.45);
+    }
+
+    .rule-header:hover {
+      background: rgba(28, 43, 67, 0.8);
+    }
+
+    .rule-body {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(8, 13, 24, 0.45);
+    }
+
+    .rule-card.expanded .rule-body {
+      display: block;
+    }
+
+    /* Architecture Flowchart (Page 7) */
+    .arch-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .arch-node {
+      --node-color: var(--sky);
+      width: 100%;
+      max-width: 660px;
+      background: linear-gradient(120deg, color-mix(in srgb, var(--node-color) 16%, var(--bg-card)), var(--bg-card));
+      border: 1px solid color-mix(in srgb, var(--node-color) 50%, var(--border-subtle));
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .arch-arrow {
+      color: var(--sky);
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .arch-concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: rgba(23, 36, 58, 0.45);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 {
+      margin-top: 12px;
+      font-size: 1.1rem;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 460px;
+      margin: 6px auto 16px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      border: 1px solid var(--sky);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-size: 0.86rem;
+      font-weight: 600;
+      animation: pageFadeIn 0.22s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-close-btn, .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .content-container {
+        padding: 16px;
+      }
+      .answer-grid {
+        grid-template-columns: 1fr;
+      }
+      .date-chip {
+        display: none;
+      }
+    }
+
+    @media print {
+      .sidebar, .top-header, .no-print, .toast-container, .modal-backdrop {
+        display: none !important;
+      }
+      .main-wrapper {
+        margin-left: 0 !important;
+      }
+      body, .card, .result-card, .safety-box {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border-color: #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Sprite Definitions for Custom Hardware & Diagnostic Illustrations -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="svg-logo-pc" viewBox="0 0 48 48">
+      <rect x="4" y="6" width="40" height="27" rx="4" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+      <rect x="8" y="10" width="32" height="19" rx="2" fill="#17243A"/>
+      <path d="M15 20h6l2.5-5 3.5 10 2.5-5H35" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 33h12M14 39h20" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="38" cy="14" r="2.2" fill="#FBBF24"/>
+    </symbol>
+    <symbol id="svg-power" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-boot" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 21h8M12 17v4M9 10l2.5 2.5L15 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-speed" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-9 9c0 2.2.8 4.2 2.1 5.8h13.8A8.96 8.96 0 0 0 21 12a9 9 0 0 0-9-9z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 12l4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="svg-ram" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M6 9v5M10 9v5M14 9v5M18 9v5M5 17v2M9 17v2M15 17v2M19 17v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-cpu" viewBox="0 0 24 24">
+      <rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-heat" viewBox="0 0 24 24">
+      <path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M18 7c1.2 1.2 1.2 2.8 0 4M20.5 5.5c1.8 1.8 1.8 4.2 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-fan" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 9.5C12 5 9 3 7 4.5S7 9.5 10.2 10.8M14.5 12c4.5 0 6.5 3 5 5s-5 0-6.3-3.2M12 14.5c0 4.5-3 6.5-5 5s0-5 3.2-6.3M9.5 12c-4.5 0-6.5-3-5-5s5 0 6.3 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="svg-hdd" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="11" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M14 13l3.5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="7" cy="17" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="svg-ssd" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="17.5" cy="15.5" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="svg-storage" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="svg-display" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-gpu" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="8.5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="15.5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 18v2M9 18v2M13 18v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-bsod" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 7v4M12 14h.01M8 21h8M12 17v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-network" viewBox="0 0 24 24">
+      <path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M2 8.82a15 15 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-audio" viewBox="0 0 24 24">
+      <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-kb" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="svg-history" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-arch" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="8.5" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M6.5 10v2h11v-2M12 12v2" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="svg-about" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="svg-wrench" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="svg-check" viewBox="0 0 24 24">
+      <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="svg-cross" viewBox="0 0 24 24">
+      <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 4.2M12 17h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="svg-warn" viewBox="0 0 24 24">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation (8 Color-Coded Items) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <svg width="36" height="36"><use href="#svg-logo-pc"></use></svg>
+          <div>
+            <div class="brand-title">PC EXPERT</div>
+            <div class="brand-sub">Rule-Based Diagnostic Engine</div>
+          </div>
+        </div>
+        <button id="mobileCloseBtn" class="mobile-close-btn" type="button" aria-label="Close Menu">
+          <svg width="18" height="18"><use href="#svg-cross"></use></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" role="navigation">
+        <button class="nav-item active" data-page="dashboard" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-display"></use></svg></span>
+          <span>1. Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="new-diagnosis" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-power"></use></svg></span>
+          <span>2. New Diagnosis</span>
+        </button>
+        <button class="nav-item" data-page="assessment" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-question"></use></svg></span>
+          <span>3. Diagnostic Assessment</span>
+        </button>
+        <button class="nav-item" data-page="results" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-shield"></use></svg></span>
+          <span>4. Diagnosis Results</span>
+        </button>
+        <button class="nav-item" data-page="knowledge-base" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-kb"></use></svg></span>
+          <span>5. Knowledge Base</span>
+        </button>
+        <button class="nav-item" data-page="history" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-history"></use></svg></span>
+          <span>6. Diagnostic History</span>
+        </button>
+        <button class="nav-item" data-page="architecture" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-arch"></use></svg></span>
+          <span>7. System Architecture</span>
+        </button>
+        <button class="nav-item" data-page="about" type="button">
+          <span class="nav-icon-wrap"><svg width="17" height="17"><use href="#svg-about"></use></svg></span>
+          <span>8. About System</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill">
+          <svg width="13" height="13"><use href="#svg-check"></use></svg>
+          <span>LocalStorage Active</span>
+        </div>
+        <div>15 Categories • 35 Rules • Forward Chaining</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <span class="header-brand-badge">
+            <svg width="16" height="16"><use href="#svg-cpu"></use></svg>
+            PC EXPERT
+          </span>
+          <div id="headerPageTitle" class="header-page-title">Dashboard</div>
+        </div>
+        <div class="header-right">
+          <div id="currentDateDisplay" class="date-chip">Loading date...</div>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- ===============================================================
+             PAGE 1: DASHBOARD
+             =============================================================== -->
+        <section id="page-dashboard" class="page-section active">
+          <div class="hero-banner">
+            <div>
+              <div class="hero-badge">
+                <svg width="15" height="15"><use href="#svg-shield"></use></svg>
+                <span>Knowledge-Based Expert System • Forward Chaining</span>
+              </div>
+              <h1 class="hero-title">PC EXPERT — Intelligent Computer Diagnostics</h1>
+              <p class="hero-desc">
+                Welcome to <strong>PC EXPERT</strong>. Diagnose hardware, operating system, storage, display, crash, and connectivity issues using structured symptom evaluation, AND/OR rule matching, evidence coverage metrics, and step-by-step troubleshooting guidance.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" onclick="startQuickDiagnosis()">
+                  <svg width="17" height="17"><use href="#svg-power"></use></svg>
+                  <span>Quick Start Diagnosis</span>
+                </button>
+                <button class="btn btn-emerald" type="button" onclick="navigateTo('new-diagnosis')">
+                  <span>Choose Category</span>
+                </button>
+                <button class="btn btn-ghost" type="button" onclick="navigateTo('knowledge-base')">
+                  <svg width="16" height="16"><use href="#svg-kb"></use></svg>
+                  <span>Browse Knowledge Base</span>
+                </button>
+                <button class="btn btn-ghost" type="button" onclick="navigateTo('history')">
+                  <svg width="16" height="16"><use href="#svg-history"></use></svg>
+                  <span>View Diagnostic History</span>
+                </button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;">
+              <svg width="210" height="160" viewBox="0 0 220 170" aria-label="Diagnostic Workstation Illustration">
+                <rect x="24" y="16" width="172" height="106" rx="10" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5"/>
+                <rect x="34" y="26" width="152" height="84" rx="6" fill="#132242"/>
+                <path d="M46 72h32l10-20 14 34 10-14h62" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="156" cy="48" r="10" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+                <path d="M156 44v5M156 52h.01" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="92" y="122" width="36" height="14" fill="#1E293B" stroke="#60A5FA" stroke-width="2"/>
+                <rect x="66" y="136" width="88" height="8" rx="4" fill="#3B82F6"/>
+                <circle cx="38" cy="148" r="5" fill="#EC4899"/>
+                <circle cx="182" cy="148" r="5" fill="#8B5CF6"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dedicated Color Statistics Cards -->
+          <div class="stats-grid">
+            <div class="stat-card" style="--accent:#3B82F6;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-history"></use></svg></div>
+                <span class="stat-pill">SESSIONS</span>
+              </div>
+              <div id="statTotalSessions" class="stat-value">0</div>
+              <div class="stat-label">Total Diagnostic Sessions</div>
+            </div>
+
+            <div class="stat-card" style="--accent:#06B6D4;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-cpu"></use></svg></div>
+                <span class="stat-pill">DOMAINS</span>
+              </div>
+              <div id="statTotalCategories" class="stat-value">15</div>
+              <div class="stat-label">Total Diagnostic Categories</div>
+            </div>
+
+            <div class="stat-card" style="--accent:#8B5CF6;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-kb"></use></svg></div>
+                <span class="stat-pill">RULE BASE</span>
+              </div>
+              <div id="statTotalRules" class="stat-value">35</div>
+              <div class="stat-label">Total Knowledge Base Rules</div>
+            </div>
+
+            <div class="stat-card" style="--accent:#14B8A6;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-wrench"></use></svg></div>
+                <span class="stat-pill">MATCHES</span>
+              </div>
+              <div id="statTotalDiagnoses" class="stat-value">0</div>
+              <div class="stat-label">Total Diagnoses</div>
+            </div>
+
+            <div class="stat-card" style="--accent:#10B981;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-check"></use></svg></div>
+                <span class="stat-pill">VERIFIED</span>
+              </div>
+              <div id="statConfirmedDiagnoses" class="stat-value">0</div>
+              <div class="stat-label">Confirmed Diagnoses</div>
+            </div>
+
+            <div class="stat-card" style="--accent:#F59E0B;">
+              <div class="stat-card-top">
+                <div class="stat-icon"><svg width="20" height="20"><use href="#svg-warn"></use></svg></div>
+                <span class="stat-pill">PARTIAL</span>
+              </div>
+              <div id="statPossibleDiagnoses" class="stat-value">0</div>
+              <div class="stat-label">Possible Diagnoses</div>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Visualizations -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <span style="color:#38BDF8;">●</span>
+                  <span>Diagnostic Activity</span>
+                </div>
+                <span class="badge badge-insufficient">Sessions Trend</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="activityChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <span style="color:#8B5CF6;">●</span>
+                  <span>Category Distribution</span>
+                </div>
+                <span class="badge badge-confirmed">15 Categories</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <span style="color:#F59E0B;">●</span>
+                  <span>Rule Match Distribution</span>
+                </div>
+                <span class="badge badge-possible">Top Matched Rules</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="rulesChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">
+                  <span style="color:#10B981;">●</span>
+                  <span>Diagnosis Status Overview</span>
+                </div>
+                <span class="badge badge-confirmed">Outcomes</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="statusChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Diagnoses -->
+          <div class="card">
+            <div class="section-header" style="margin-bottom:14px;">
+              <div>
+                <h2 class="section-title" style="font-size:1.15rem;">
+                  <svg width="20" height="20" style="color:var(--teal);"><use href="#svg-history"></use></svg>
+                  <span>Recent Diagnoses</span>
+                </h2>
+                <p class="section-subtitle">Latest local diagnostic sessions saved in browser LocalStorage</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="navigateTo('history')">Open Full History</button>
+            </div>
+            <div id="dashboardRecentContainer"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 2: NEW DIAGNOSIS (15 CATEGORIES + GENERAL DIAGNOSIS)
+             =============================================================== -->
+        <section id="page-new-diagnosis" class="page-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <svg width="24" height="24" style="color:var(--emerald);"><use href="#svg-power"></use></svg>
+                <span>New Diagnosis — Select Category</span>
+              </h1>
+              <p class="section-subtitle">Choose one of the 15 specialized diagnostic categories or run a comprehensive General Diagnosis.</p>
+            </div>
+          </div>
+
+          <div class="general-diag-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="cat-icon-box" style="--cat-color:#10B981;width:52px;height:52px;">
+                <svg width="26" height="26"><use href="#svg-cpu"></use></svg>
+              </div>
+              <div>
+                <h2 style="font-size:1.15rem;font-weight:800;color:#FFFFFF;">General Multi-Category Diagnosis</h2>
+                <p style="font-size:0.88rem;color:#CBD5E1;max-width:620px;">
+                  Evaluate symptoms across all 15 hardware, performance, display, crash, network, and audio categories using the full 35-rule Knowledge Base.
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-emerald" type="button" onclick="startAssessment('GENERAL')">
+              <svg width="17" height="17"><use href="#svg-check"></use></svg>
+              <span>Start General Diagnosis</span>
+            </button>
+          </div>
+
+          <div id="categoriesGrid" class="categories-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 3: DIAGNOSTIC ASSESSMENT
+             =============================================================== -->
+        <section id="page-assessment" class="page-section">
+          <div class="assessment-shell">
+            <div class="section-header">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div id="assessCatIcon" class="cat-icon-box" style="--cat-color:#38BDF8;">
+                  <svg width="24" height="24"><use href="#svg-cpu"></use></svg>
+                </div>
+                <div>
+                  <h1 id="assessTitle" class="section-title" style="font-size:1.35rem;">Diagnostic Assessment</h1>
+                  <p id="assessSubtitle" class="section-subtitle">Answer each question truthfully using Yes, No, or Not Sure.</p>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="confirmLeaveAssessment()">Change Category</button>
+            </div>
+
+            <div id="assessmentEmptyState" class="empty-state" style="display:none;">
+              <svg width="46" height="46" style="color:var(--sky);"><use href="#svg-question"></use></svg>
+              <h3>No Active Assessment Session</h3>
+              <p>Select a diagnostic category or launch General Diagnosis to begin answering symptom questions.</p>
+              <button class="btn btn-primary" type="button" onclick="navigateTo('new-diagnosis')">Go to New Diagnosis</button>
+            </div>
+
+            <div id="assessmentActiveContainer">
+              <div class="progress-panel">
+                <div class="progress-meta">
+                  <span id="qCounterLabel">Question 1 of 1</span>
+                  <span id="answeredCountLabel" class="stat-num">0 Answered</span>
+                  <span id="progressPercentLabel" class="stat-num" style="color:var(--soft-green);">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="progressBarFill" class="progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="question-box">
+                <div class="q-top-row">
+                  <span id="questionIdBadge" class="q-id-badge">Q-ID</span>
+                  <span id="questionCategoryBadge" class="badge badge-confirmed">Category</span>
+                </div>
+                <div id="questionTextDisplay" class="q-text">Question text appears here.</div>
+
+                <div class="answer-grid" role="group" aria-label="Answer Options">
+                  <button id="btnAnswerYes" class="answer-btn ans-yes" type="button" onclick="selectAnswer(true)">
+                    <svg width="20" height="20"><use href="#svg-check"></use></svg>
+                    <span>YES</span>
+                  </button>
+                  <button id="btnAnswerNo" class="answer-btn ans-no" type="button" onclick="selectAnswer(false)">
+                    <svg width="20" height="20"><use href="#svg-cross"></use></svg>
+                    <span>NO</span>
+                  </button>
+                  <button id="btnAnswerUnsure" class="answer-btn ans-unsure" type="button" onclick="selectAnswer(null)">
+                    <svg width="20" height="20"><use href="#svg-question"></use></svg>
+                    <span>NOT SURE</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="q-nav-bar">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button id="prevQuestionBtn" class="btn btn-ghost" type="button" onclick="prevQuestion()">Previous</button>
+                  <button id="nextQuestionBtn" class="btn btn-ghost" type="button" onclick="nextQuestion()">Next</button>
+                </div>
+                <button id="finishAssessmentBtn" class="btn btn-purple" type="button" onclick="confirmFinishAssessment()">
+                  <svg width="17" height="17"><use href="#svg-shield"></use></svg>
+                  <span>Finish & Run Inference</span>
+                </button>
+              </div>
+
+              <div class="review-panel">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:0.92rem;">Answer Review Map (Click any question to jump)</strong>
+                  <span id="unansweredWarningText" style="font-size:0.82rem;color:var(--amber);font-weight:600;"></span>
+                </div>
+                <div id="questionReviewChips" class="review-chips"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 4: DIAGNOSIS RESULTS
+             =============================================================== -->
+        <section id="page-results" class="page-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <svg width="24" height="24" style="color:var(--purple);"><use href="#svg-shield"></use></svg>
+                <span>Diagnosis Results & Evidence Report</span>
+              </h1>
+              <p class="section-subtitle">Forward Chaining inference output — Evidence Coverage — Not a statistical probability.</p>
+            </div>
+            <div class="hero-actions no-print">
+              <button class="btn btn-primary btn-sm" type="button" onclick="navigateTo('new-diagnosis')">Start New Diagnosis</button>
+              <button class="btn btn-emerald btn-sm" type="button" onclick="saveCurrentReportNotification()">Save Report</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="window.print()">Print Report</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="navigateTo('history')">View Diagnostic History</button>
+            </div>
+          </div>
+
+          <div id="resultsEmptyState" class="empty-state">
+            <svg width="46" height="46" style="color:var(--purple);"><use href="#svg-shield"></use></svg>
+            <h3>No Diagnostic Report Selected</h3>
+            <p>Complete a diagnostic assessment or open a past session from Diagnostic History to inspect matched rules, evidence coverage, explanations, and solutions.</p>
+            <button class="btn btn-primary" type="button" onclick="navigateTo('new-diagnosis')">Start New Diagnosis</button>
+          </div>
+
+          <div id="resultsContentContainer" style="display:none;"></div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 5: KNOWLEDGE BASE (15 CATEGORIES & 35 RULES)
+             =============================================================== -->
+        <section id="page-knowledge-base" class="page-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <svg width="24" height="24" style="color:var(--cyan);"><use href="#svg-kb"></use></svg>
+                <span>Knowledge Base & Rule Repository</span>
+              </h1>
+              <p class="section-subtitle">Complete repository of all 15 categories and 35 diagnostic rules (R01–R35).</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="toggleAllRules(true)">Expand All</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="toggleAllRules(false)">Collapse All</button>
+            </div>
+          </div>
+
+          <div class="filters-bar">
+            <input id="kbKeywordSearch" class="input-control" type="text" placeholder="Search condition, diagnosis, or solution keyword..." oninput="renderKnowledgeBase()" />
+            <select id="kbCategoryFilter" class="select-control" onchange="renderKnowledgeBase()">
+              <option value="ALL">All 15 Categories</option>
+            </select>
+            <input id="kbRuleIdSearch" class="input-control" type="text" placeholder="Search Rule ID (e.g., R01, R19, R20, R35)..." oninput="renderKnowledgeBase()" />
+          </div>
+
+          <div id="kbRulesContainer"></div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 6: DIAGNOSTIC HISTORY (LOCALSTORAGE)
+             =============================================================== -->
+        <section id="page-history" class="page-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <svg width="24" height="24" style="color:var(--amber);"><use href="#svg-history"></use></svg>
+                <span>Diagnostic History</span>
+              </h1>
+              <p class="section-subtitle">Stored locally in this browser via LocalStorage (not synchronized across devices or browsers).</p>
+            </div>
+            <button class="btn btn-danger btn-sm" type="button" onclick="confirmClearHistory()">Clear All History</button>
+          </div>
+
+          <div class="filters-bar">
+            <input id="historySearchInput" class="input-control" type="text" placeholder="Search by Session ID, Rule ID, or diagnosis..." oninput="renderHistoryPage()" />
+            <select id="historyCategoryFilter" class="select-control" onchange="renderHistoryPage()">
+              <option value="ALL">All Categories & General</option>
+              <option value="GENERAL">General Diagnosis</option>
+            </select>
+            <input id="historyDateFilter" class="input-control" type="date" onchange="renderHistoryPage()" />
+          </div>
+
+          <div id="historyTableContainer"></div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 7: SYSTEM ARCHITECTURE
+             =============================================================== -->
+        <section id="page-architecture" class="page-section">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">
+                <svg width="24" height="24" style="color:#818CF8;"><use href="#svg-arch"></use></svg>
+                <span>Expert System Architecture</span>
+              </h1>
+              <p class="section-subtitle">End-to-end Forward Chaining reasoning pipeline in PC EXPERT.</p>
+            </div>
+          </div>
+
+          <div class="arch-flow">
+            <div class="arch-node" style="--node-color:#38BDF8;">
+              <div class="cat-icon-box" style="--cat-color:#38BDF8;"><svg width="22" height="22"><use href="#svg-display"></use></svg></div>
+              <div><strong>1. User Interface</strong> — Interactive 8-page web interface, category cards, and Yes / No / Not Sure controls.</div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node" style="--node-color:#10B981;">
+              <div class="cat-icon-box" style="--cat-color:#10B981;"><svg width="22" height="22"><use href="#svg-question"></use></svg></div>
+              <div><strong>2. Diagnostic Question Bank</strong> — Structured symptom questions mapped to canonical input keys (true / false / null).</div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node" style="--node-color:#F59E0B;">
+         <div class="cat-icon-box" style="--cat-color:#34D399;"><svg width="22" height="22"><use href="#svg-shield"></use></svg></div>
+              <div><strong>7. Diagnosis Results</strong> — Presents all matching diagnoses, evidence coverage, and hardware safety warnings.</div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node" style="--node-color:#A78BFA;">
+              <div class="cat-icon-box" style="--cat-color:#A78BFA;"><svg width="22" height="22"><use href="#svg-check"></use></svg></div>
+              <div><strong>8. Explanation & Solutions</strong> — Generates transparent condition trace, domain explanation, and action steps.</div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node" style="--node-color:#FBBF24;">
+              <div class="cat-icon-box" style="--cat-color:#FBBF24;"><svg width="22" height="22"><use href="#svg-history"></use></svg></div>
+              <div><strong>9. Diagnostic History</strong> — Persists sessions in browser LocalStorage for review, filtering, and printing.</div>
+            </div>
+          </div>
+
+          <div class="arch-concepts-grid">
+            <div class="card">
+              <h3 style="color:var(--cyan);margin-bottom:6px;">Knowledge Base & Rule Base</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">Encodes domain expertise into 15 diagnostic categories and 35 explicit IF-THEN rules with explanations and remediation steps.</p>
+            </div>
+            <div class="card">
+              <h3 style="color:var(--amber);margin-bottom:6px;">Working Memory</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">Stores current session facts: <code>true</code> for Yes, <code>false</code> for No, and <code>null</code> for Not Sure (never coerced to false).</p>
+            </div>
+            <div class="card">
+              <h3 style="color:var(--purple);margin-bottom:6px;">Forward Chaining & AND / OR Logic</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">Evaluates facts forward against rule antecedents using conjunctive (AND), disjunctive (OR), and grouped expressions like <code>A01 AND A02 AND (A03 OR A04)</code>.</p>
+            </div>
+            <div class="card">
+              <h3 style="color:var(--soft-green);margin-bottom:6px;">Rule Matching & Diagnosis Generation</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">Returns all satisfied rules without early stopping, separates partial matches as Possible, and computes Evidence Coverage.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 8: ABOUT SYSTEM
+             =============================================================== -->
+        <section id="page-about" class="page-section">
+          <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, rgba(20,33,61,0.9), rgba(236,72,153,0.14));">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+              <svg width="56" height="56"><use href="#svg-logo-pc"></use></svg>
+              <div>
+                <h1 style="font-size:1.65rem;font-weight:800;">PC EXPERT</h1>
+                <p style="color:var(--text-secondary);">Intelligent Computer Diagnostic & Troubleshooting Expert System — Static Single-File Web Application</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <h2 style="font-size:1.1rem;color:var(--sky);margin-bottom:10px;">Project Overview & Purpose</h2>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px;">
+                PC EXPERT is a rule-based Expert Systems software application designed to diagnose common desktop and laptop issues through structured symptom questioning and transparent logical inference.
+              </p>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">
+                Diagnosis relies on user-provided answers evaluated against a deterministic rule base rather than automated hardware telemetry or live kernel probing.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.1rem;color:var(--soft-green);margin-bottom:10px;">Core Capabilities & Scale</h2>
+              <ul style="padding-left:18px;color:var(--text-secondary);font-size:0.9rem;display:flex;flex-direction:column;gap:6px;">
+                <li><strong class="stat-num">15</strong> Diagnostic Categories with dedicated visual identities</li>
+                <li><strong class="stat-num" style="color:var(--soft-violet);">35</strong> Predefined Diagnostic Rules (R01–R35)</li>
+                <li>Genuine Forward Chaining engine with AND, OR, and grouped logic</li>
+                <li>Three-state fact handling (Yes = true, No = false, Not Sure = null)</li>
+                <li>LocalStorage session persistence & printable reports</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.1rem;color:var(--amber);margin-bottom:10px;">Expert System Methodology</h2>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">
+                PC EXPERT separates domain knowledge (Rule Base) from session state (Working Memory) and reasoning control (Forward Chaining Inference Engine). Partially supported rules are classified as <strong>Possible Diagnosis</strong> and never falsely marked as confirmed when facts are missing or unknown.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.1rem;color:var(--soft-pink);margin-bottom:10px;">Technologies & Deployment</h2>
+              <p style="font-size:0.9rem;color:var(--text-secondary);">
+                Built as a self-contained single <code>index.html</code> using semantic HTML5, CSS3 custom properties, modular vanilla JavaScript, Chart.js (with built-in canvas fallback), and browser LocalStorage—ready to open locally or deploy on Vercel static hosting without build steps.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Session Details Modal -->
+  <div id="sessionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <h3 id="modalTitle" style="font-size:1.15rem;font-weight:800;">Session Details</h3>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeSessionModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card" style="max-width:460px;">
+      <h3 id="confirmModalTitle" style="font-size:1.12rem;font-weight:800;margin-bottom:8px;">Confirm Action</h3>
+      <p id="confirmModalMessage" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="closeConfirmModal(false)">Cancel</button>
+        <button id="confirmModalOkBtn" class="btn btn-danger btn-sm" type="button" onclick="closeConfirmModal(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       SECTION 3: APPLICATION DATA (15 CATEGORIES & METADATA)
+       ===================================================================== -->
+  <script>
+    const CATEGORIES = [
+      { id: 'POWER', name: 'Power Problems', color: '#F59E0B', icon: 'svg-power', desc: 'Power supply connections, charger indicators, and laptop battery charging.' },
+      { id: 'BOOT', name: 'Boot & Startup', color: '#3B82F6', icon: 'svg-boot', desc: 'Boot device detection, Windows startup failures, and POST/beep indicators.' },
+      { id: 'SLOW', name: 'Slow Performance', color: '#8B5CF6', icon: 'svg-speed', desc: 'Sluggish responsiveness, high CPU load, startup apps, and low disk space.' },
+      { id: 'RAM', name: 'RAM Problems', color: '#06B6D4', icon: 'svg-ram', desc: 'High memory utilization, freezing under load, and memory management errors.' },
+      { id: 'CPU', name: 'CPU Problems', color: '#EC4899', icon: 'svg-cpu', desc: 'Single-process CPU saturation and thermal throttling under heavy workloads.' },
+      { id: 'OVERHEATING', name: 'Overheating', color: '#EF4444', icon: 'svg-heat', desc: 'Excessive system heat, heat-induced shutdowns, and blocked air vents.' },
+      { id: 'FAN', name: 'Fan & Cooling', color: '#14B8A6', icon: 'svg-fan', desc: 'Continuous loud cooling fan noise, dust buildup, and stopped fans.' },
+      { id: 'HDD', name: 'HDD Problems', color: '#D97706', icon: 'svg-hdd', desc: 'Mechanical clicking noises, inaccessible files, and HDD I/O bottlenecks.' },
+      { id: 'SSD', name: 'SSD Problems', color: '#60A5FA', icon: 'svg-ssd', desc: 'BIOS/Windows SSD detection issues and drive health/reliability warnings.' },
+      { id: 'STORAGE', name: 'Storage Space', color: '#10B981', icon: 'svg-storage', desc: 'Critically low system drive space and storage-blocked Windows updates.' },
+      { id: 'DISPLAY', name: 'Display Problems', color: '#A78BFA', icon: 'svg-display', desc: 'Black screens, loose display cables, visible cursor black screen, and flicker.' },
+      { id: 'GRAPHICS', name: 'Graphics Problems', color: '#F472B6', icon: 'svg-gpu', desc: 'Visual artifacts during gaming/rendering and graphics driver crashes.' },
+      { id: 'BSOD', name: 'Blue Screen & Crashes', color: '#DC2626', icon: 'svg-bsod', desc: 'Repeated BSOD stop codes, post-hardware instability, and WHEA errors.' },
+      { id: 'NETWORK', name: 'Internet & Network', color: '#38BDF8', icon: 'svg-network', desc: 'Airplane Mode, local adapter or driver issues, and router/ISP outages.' },
+      { id: 'AUDIO', name: 'Audio Problems', color: '#A855F7', icon: 'svg-audio', desc: 'Missing sound with unmuted volume, output device selection, and audio drivers.' }
+    ];
+
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    /* =====================================================================
+       SECTION 4: QUESTION BANK (EXACT IDS, TEXT & INPUT KEYS)
+       ===================================================================== */
+    const QUESTIONS = [
+      // POWER (P01 - P06)
+      { id: 'P01', categoryId: 'POWER', key: 'device_wont_turn_on', text: 'Does your computer fail to turn on?' },
+      { id: 'P02', categoryId: 'POWER', key: 'no_power_indicators', text: 'Are there no power lights, indicators, or fan activity when you try to turn it on?' },
+      { id: 'P03', categoryId: 'POWER', key: 'power_cable_loose', text: 'Is the power cable or laptop charger loose, disconnected, or improperly connected?' },
+      { id: 'P04', categoryId: 'POWER', key: 'charger_no_indicator', text: "Is the charger's power indicator light off, or does the charger show no sign of power?" },
+      { id: 'P05', categoryId: 'POWER', key: 'laptop_works_only_on_charger', text: 'Does your laptop work only when the charger is connected?' },
+      { id: 'P06', categoryId: 'POWER', key: 'battery_not_holding_charge', text: 'Does the battery fail to hold its charge or drain very quickly?' },
+
+      // BOOT (B01 - B06)
+      { id: 'B01', categoryId: 'BOOT', key: 'no_bootable_device', text: 'Does your computer power on but display a "No Bootable Device" message?' },
+      { id: 'B02', categoryId: 'BOOT', key: 'manufacturer_logo_appears', text: 'Does the manufacturer logo appear before Windows starts loading?' },
+      { id: 'B03', categoryId: 'BOOT', key: 'windows_fails_to_load', text: 'Does Windows fail to complete the startup process?' },
+      { id: 'B04', categoryId: 'BOOT', key: 'startup_issue_after_update', text: 'Did the startup problem begin after a Windows update?' },
+      { id: 'B05', categoryId: 'BOOT', key: 'stuck_at_manufacturer_logo', text: 'Does your computer get stuck on the manufacturer logo?' },
+      { id: 'B06', categoryId: 'BOOT', key: 'startup_beep_or_diagnostic_lights', text: 'Do you hear beep codes or see diagnostic lights when startup stops?' },
+
+      // SLOW PERFORMANCE (S01 - S04)
+      { id: 'S01', categoryId: 'SLOW', key: 'pc_slow', text: 'Does your computer respond slowly or take a long time to perform normal tasks?' },
+      { id: 'S02', categoryId: 'SLOW', key: 'high_cpu_usage', text: 'Is CPU usage consistently high when your computer is slow?' },
+      { id: 'S03', categoryId: 'SLOW', key: 'many_startup_programs', text: 'Are many applications running automatically when Windows starts?' },
+      { id: 'S04', categoryId: 'SLOW', key: 'low_available_disk_space', text: 'Is the available storage space on your system drive very low?' },
+
+      // RAM (M01 - M05)
+      { id: 'M01', categoryId: 'RAM', key: 'high_ram_usage', text: 'Is RAM usage unusually high?' },
+      { id: 'M02', categoryId: 'RAM', key: 'many_apps_open', text: 'Do you usually have many applications or browser tabs open at the same time?' },
+      { id: 'M03', categoryId: 'RAM', key: 'pc_freezing', text: 'Does your computer freeze or become unresponsive?' },
+      { id: 'M04', categoryId: 'RAM', key: 'unexpected_restart_or_crash', text: 'Does your computer unexpectedly restart or crash?' },
+      { id: 'M05', categoryId: 'RAM', key: 'memory_management_error', text: 'Have you encountered a "Memory Management" error?' },
+
+      // CPU (C01 - C04)
+      { id: 'C01', categoryId: 'CPU', key: 'specific_app_high_cpu', text: 'Does a specific application consume most of your CPU resources?' },
+      { id: 'C02', categoryId: 'CPU', key: 'slow_during_heavy_tasks', text: 'Does your computer become slow during demanding tasks such as gaming or rendering?' },
+      { id: 'C03', categoryId: 'CPU', key: 'cpu_speed_drops', text: 'Does CPU speed or performance decrease during demanding tasks?' },
+      { id: 'C04', categoryId: 'CPU', key: 'high_cpu_temperature', text: 'Does the CPU temperature become unusually high during these tasks?' },
+
+      // OVERHEATING (H01 - H04)
+      { id: 'H01', categoryId: 'OVERHEATING', key: 'computer_very_hot', text: 'Does your computer become unusually hot?' },
+      { id: 'H02', categoryId: 'OVERHEATING', key: 'fan_running_fast', text: 'Does the cooling fan run very fast when the computer gets hot?' },
+      { id: 'H03', categoryId: 'OVERHEATING', key: 'shutdown_due_to_heat', text: 'Does your computer suddenly shut down when it becomes very hot?' },
+      { id: 'H04', categoryId: 'OVERHEATING', key: 'blocked_vents', text: 'Are the air vents blocked, covered, or obstructed?' },
+
+      // FAN (F01 - F04)
+      { id: 'F01', categoryId: 'FAN', key: 'fan_loud_noise', text: 'Does the cooling fan make unusually loud noise continuously?' },
+      { id: 'F02', categoryId: 'FAN', key: 'heat_with_loud_fan', text: 'Does the computer become unusually hot while the fan is noisy?' },
+      { id: 'F03', categoryId: 'FAN', key: 'fan_not_working', text: 'Does the cooling fan appear to stop working or fail to spin?' },
+      { id: 'F04', categoryId: 'FAN', key: 'overheating_with_fan_failure', text: 'Does the computer overheat while the fan is not working?' },
+
+      // HDD (D01 - D04)
+      { id: 'D01', categoryId: 'HDD', key: 'hdd_clicking_noise', text: 'Does your HDD make unusual clicking or repeated mechanical noises?' },
+      { id: 'D02', categoryId: 'HDD', key: 'hdd_files_inaccessible', text: 'Are files stored on the HDD inaccessible or unable to open?' },
+      { id: 'D03', categoryId: 'HDD', key: 'hdd_usage_high', text: 'Is your computer extremely slow while the HDD usage remains consistently high?' },
+      { id: 'D04', categoryId: 'HDD', key: 'using_hdd', text: 'Is your computer using a traditional Hard Disk Drive (HDD)?' },
+
+      // SSD (SSD01 - SSD04)
+      { id: 'SSD01', categoryId: 'SSD', key: 'using_ssd', text: 'Is your computer equipped with an SSD?' },
+      { id: 'SSD02', categoryId: 'SSD', key: 'ssd_not_detected', text: 'Is the SSD not detected by BIOS or Windows (or both)?' },
+      { id: 'SSD03', categoryId: 'SSD', key: 'ssd_detection_problem_persistent', text: 'Has the SSD detection problem continued after restarting the computer?' },
+      { id: 'SSD04', categoryId: 'SSD', key: 'ssd_health_warning', text: "Does the manufacturer's SSD utility display a health warning or reliability error?" },
+
+      // STORAGE (ST01 - ST04)
+      { id: 'ST01', categoryId: 'STORAGE', key: 'disk_space_below_10_percent', text: 'Is the available space on your system drive less than 10%?' },
+      { id: 'ST02', categoryId: 'STORAGE', key: 'low_disk_space_warning', text: 'Does Windows display a "Low Disk Space" warning?' },
+      { id: 'ST03', categoryId: 'STORAGE', key: 'update_fails_insufficient_space', text: 'Do Windows updates fail because there is not enough available storage space?' },
+      { id: 'ST04', categoryId: 'STORAGE', key: 'update_storage_error_message', text: 'Does Windows explicitly report that additional disk space is required to install an update?' },
+
+      // DISPLAY (DP01 - DP05)
+      { id: 'DP01', categoryId: 'DISPLAY', key: 'computer_running_black_screen', text: 'Does your computer appear to be running while the screen remains black?' },
+      { id: 'DP02', categoryId: 'DISPLAY', key: 'display_connection_unstable', text: 'Is the display cable loose, disconnected, or improperly connected?' },
+      { id: 'DP03', categoryId: 'DISPLAY', key: 'mouse_pointer_visible_black_screen', text: 'Is the mouse pointer visible on the otherwise black screen?' },
+      { id: 'DP04', categoryId: 'DISPLAY', key: 'screen_flickering', text: 'Does your screen flicker repeatedly?' },
+      { id: 'DP05', categoryId: 'DISPLAY', key: 'flickering_after_display_driver_update', text: 'Did the flickering begin after a display driver update?' },
+
+      // GRAPHICS (G01 - G04)
+      { id: 'G01', categoryId: 'GRAPHICS', key: 'graphics_artifacts', text: 'Do you see visual artifacts, distorted images, or unusual lines on the screen?' },
+      { id: 'G02', categoryId: 'GRAPHICS', key: 'artifacts_during_graphics_tasks', text: 'Do these visual problems appear mainly during gaming or graphics-intensive applications?' },
+      { id: 'G03', categoryId: 'GRAPHICS', key: 'graphics_apps_crashing', text: 'Do graphics-intensive applications or games crash unexpectedly?' },
+      { id: 'G04', categoryId: 'GRAPHICS', key: 'graphics_driver_errors', text: 'Do you frequently receive graphics card driver errors?' },
+
+      // BLUE SCREEN (BS01 - BS05)
+      { id: 'BS01', categoryId: 'BSOD', key: 'repeated_blue_screen', text: 'Does your computer frequently display the Windows Blue Screen of Death (BSOD)?' },
+      { id: 'BS02', categoryId: 'BSOD', key: 'memory_related_stop_code', text: 'Is the displayed Stop Code related to memory, such as a memory management error?' },
+      { id: 'BS03', categoryId: 'BSOD', key: 'problem_after_new_hardware', text: 'Did the blue screen or system instability begin after installing new hardware?' },
+      { id: 'BS04', categoryId: 'BSOD', key: 'system_crashes_or_restarts', text: 'Does your computer frequently crash or restart unexpectedly?' },
+      { id: 'BS05', categoryId: 'BSOD', key: 'whea_uncorrectable_error', text: 'Have you encountered the WHEA_UNCORRECTABLE_ERROR stop code?' },
+
+      // NETWORK (N01 - N05)
+      { id: 'N01', categoryId: 'NETWORK', key: 'wifi_disconnected', text: 'Is your computer currently disconnected from Wi-Fi?' },
+      { id: 'N02', categoryId: 'NETWORK', key: 'airplane_mode_enabled', text: 'Is Airplane Mode currently enabled on your computer?' },
+      { id: 'N03', categoryId: 'NETWORK', key: 'computer_no_internet', text: 'Can your computer not access the internet?' },
+      { id: 'N04', categoryId: 'NETWORK', key: 'other_devices_internet_working', text: 'Can other devices connected to the same network access the internet normally?' },
+      { id: 'N05', categoryId: 'NETWORK', key: 'all_devices_no_internet', text: 'Are all devices connected to the same network unable to access the internet?' },
+
+      // AUDIO (A01 - A04)
+      { id: 'A01', categoryId: 'AUDIO', key: 'no_sound', text: 'Is there currently no sound coming from your computer?' },
+      { id: 'A02', categoryId: 'AUDIO', key: 'audio_not_muted', text: 'Is the system volume unmuted?' },
+      { id: 'A03', categoryId: 'AUDIO', key: 'wrong_audio_output_device', text: 'Is the wrong audio output device selected?' },
+      { id: 'A04', categoryId: 'AUDIO', key: 'audio_driver_problem', text: 'Is there a problem with the audio driver or does Windows report an audio driver error?' }
+    ];
+
+    const QUESTION_BY_KEY = Object.fromEntries(QUESTIONS.map(q => [q.key, q]));
+    const QUESTION_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+    /* =====================================================================
+       SECTION 5 & 6: RULE BASE & KNOWLEDGE BASE (EXACT 35 RULES R01-R35)
+       ===================================================================== */
+    const RULES = [
+      {
+        id: 'R01',
+        title: 'Power Connection Problem',
+        categoryId: 'POWER',
+        conditions: ['device_wont_turn_on', 'no_power_indicators', 'power_cable_loose'],
+        logicLabel: 'P01 AND P02 AND P03',
+        evalType: 'ALL',
+        diagnosis: 'Possible power supply or power connection problem.',
+        solution: 'Check the electrical outlet, power cable, and laptop charger. Ensure all connections are secure.',
+        explanation: 'The computer fails to power on with no indicators or fan spin, and the power cable or charger connection is loose or improper, pointing to an interrupted power path.'
+      },
+      {
+        id: 'R02',
+        title: 'Charger or Electrical Source Problem',
+        categoryId: 'POWER',
+        conditions: ['device_wont_turn_on', 'charger_no_indicator'],
+        logicLabel: 'P01 AND P04',
+        evalType: 'ALL',
+        diagnosis: 'Possible charger or electrical source problem.',
+        solution: 'Try another electrical outlet and a compatible known-working charger.',
+        explanation: 'The device does not turn on and the charger shows no power indicator, indicating a dead/faulty power adapter or a powerless wall outlet.'
+      },
+      {
+        id: 'R03',
+        title: 'Battery Problem',
+        categoryId: 'POWER',
+        conditions: ['laptop_works_only_on_charger', 'battery_not_holding_charge'],
+        logicLabel: 'P05 AND P06',
+        evalType: 'ALL',
+        diagnosis: 'Possible battery degradation or charging circuit problem.',
+        solution: "Inspect battery health using the manufacturer's diagnostic utility or consult a qualified technician.",
+        explanation: 'The laptop operates only on external charger power and fails to hold or retain charge, consistent with worn battery cells or charging circuitry.'
+      },
+      {
+        id: 'R04',
+        title: 'No Bootable Device',
+        categoryId: 'BOOT',
+        conditions: ['no_bootable_device'],
+        logicLabel: 'B01',
+        evalType: 'ALL',
+        diagnosis: 'Boot drive may not be detected or boot order may be incorrect.',
+        solution: 'Check BIOS/UEFI boot settings and run storage diagnostics.',
+        explanation: 'Firmware powered on but reported "No Bootable Device", meaning no valid bootable operating system target was found in the configured boot sequence.'
+      },
+      {
+        id: 'R05',
+        title: 'Windows Startup Failure After Update',
+        categoryId: 'BOOT',
+        conditions: ['manufacturer_logo_appears', 'windows_fails_to_load', 'startup_issue_after_update'],
+        logicLabel: 'B02 AND B03 AND B04',
+        evalType: 'ALL',
+        diagnosis: 'Possible Windows update or startup file problem.',
+        solution: 'Use Windows Recovery Environment and Startup Repair.',
+        explanation: 'POST passes to the manufacturer logo, but Windows fails to boot after an update, indicating an incomplete or conflicting update affecting startup files.'
+      },
+      {
+        id: 'R06',
+        title: 'POST or Hardware Startup Failure',
+        categoryId: 'BOOT',
+        conditions: ['stuck_at_manufacturer_logo', 'startup_beep_or_diagnostic_lights'],
+        logicLabel: 'B05 AND B06',
+        evalType: 'ALL',
+        diagnosis: 'Possible POST or hardware failure.',
+        solution: "Check manufacturer's diagnostic codes and run pre-boot diagnostics.",
+        explanation: 'Startup halts at the manufacturer logo accompanied by beep codes or diagnostic LEDs, signaling a pre-boot hardware initialization fault.'
+      },
+      {
+        id: 'R07',
+        title: 'High CPU Usage',
+        categoryId: 'SLOW',
+        conditions: ['pc_slow', 'high_cpu_usage'],
+        logicLabel: 'S01 AND S02',
+        evalType: 'ALL',
+        diagnosis: 'A process or application may be consuming excessive CPU resources.',
+        solution: 'Use Task Manager to identify the process and investigate it.',
+        explanation: 'General system sluggishness coincides with sustained high CPU utilization, indicating an active process starving other tasks of processor cycles.'
+      },
+      {
+        id: 'R08',
+        title: 'Too Many Startup Programs',
+        categoryId: 'SLOW',
+        conditions: ['pc_slow', 'many_startup_programs'],
+        logicLabel: 'S01 AND S03',
+        evalType: 'ALL',
+        diagnosis: 'Too many startup applications may be delaying performance.',
+        solution: 'Disable unnecessary startup applications.',
+        explanation: 'Slow performance is paired with numerous auto-launching startup programs that consume memory and I/O during and after sign-in.'
+      },
+      {
+        id: 'R09',
+        title: 'Low Available Storage',
+        categoryId: 'SLOW',
+        conditions: ['pc_slow', 'low_available_disk_space'],
+        logicLabel: 'S01 AND S04',
+        evalType: 'ALL',
+        diagnosis: 'Insufficient storage may be affecting system performance.',
+        solution: 'Use Storage Sense or Cleanup Recommendations to free space.',
+        explanation: 'Low free capacity on the system drive restricts temporary files, virtual memory paging, and cache operations, slowing normal tasks.'
+      },
+      {
+        id: 'R10',
+        title: 'High Memory Usage',
+        categoryId: 'RAM',
+        conditions: ['high_ram_usage', 'many_apps_open', 'pc_freezing'],
+        logicLabel: 'M01 AND M02 AND M03',
+        evalType: 'ALL',
+        diagnosis: 'Possible memory pressure or insufficient available RAM.',
+        solution: 'Close unnecessary applications and identify memory-intensive processes.',
+        explanation: 'High RAM usage with many open apps or tabs and system freezing indicates active working sets exceeding available physical memory.'
+      },
+      {
+        id: 'R11',
+        title: 'Memory Management Problem',
+        categoryId: 'RAM',
+        conditions: ['unexpected_restart_or_crash', 'memory_management_error'],
+        logicLabel: 'M04 AND M05',
+        evalType: 'ALL',
+        diagnosis: 'Possible RAM, driver, or system file problem.',
+        solution: 'Run Windows Memory Diagnostic and review system logs.',
+        explanation: 'Unexpected crashes/restarts accompanied by a Memory Management error point toward faulty RAM modules, kernel drivers, or corrupted system memory structures.'
+      },
+      {
+        id: 'R12',
+        title: 'Application Consuming Excessive CPU',
+        categoryId: 'CPU',
+        conditions: ['specific_app_high_cpu'],
+        logicLabel: 'C01',
+        evalType: 'ALL',
+        diagnosis: 'Possible application or process CPU usage problem.',
+        solution: 'Inspect, update, or close the problematic application.',
+        explanation: 'A single identified application accounts for most CPU utilization, suggesting a runaway loop, unoptimized task, or buggy software build.'
+      },
+      {
+        id: 'R13',
+        title: 'CPU Thermal Throttling',
+        categoryId: 'CPU',
+        conditions: ['slow_during_heavy_tasks', 'cpu_speed_drops', 'high_cpu_temperature'],
+        logicLabel: 'C02 AND C03 AND C04',
+        evalType: 'ALL',
+        diagnosis: 'Possible CPU Thermal Throttling.',
+        solution: 'Inspect the cooling system, air vents, and cooling fan.',
+        explanation: 'During heavy workloads, CPU temperature rises and clock/performance drops occur, indicating protective thermal throttling to prevent heat damage.'
+      },
+      {
+        id: 'R14',
+        title: 'Severe Overheating',
+        categoryId: 'OVERHEATING',
+        conditions: ['computer_very_hot', 'fan_running_fast', 'shutdown_due_to_heat'],
+        logicLabel: 'H01 AND H02 AND H03',
+        evalType: 'ALL',
+        diagnosis: 'Possible severe overheating.',
+        solution: 'Stop using the device if it becomes dangerously hot and inspect the cooling system.',
+        explanation: 'Extreme heat and maximum fan speed culminating in thermal shutdown indicate critical heat buildup exceeding safe operating limits.'
+      },
+      {
+        id: 'R15',
+        title: 'Restricted Airflow',
+        categoryId: 'OVERHEATING',
+        conditions: ['computer_very_hot', 'blocked_vents'],
+        logicLabel: 'H01 AND H04',
+        evalType: 'ALL',
+        diagnosis: 'Restricted airflow may be causing overheating.',
+        solution: 'Place the device on a hard, flat surface and safely clean the air vents.',
+        explanation: 'Obstructed or covered air vents prevent cool intake and hot exhaust airflow, trapping heat inside the chassis.'
+      },
+      {
+        id: 'R16',
+        title: 'Loud Cooling Fan',
+        categoryId: 'FAN',
+        conditions: ['fan_loud_noise', 'heat_with_loud_fan'],
+        logicLabel: 'F01 AND F02',
+        evalType: 'ALL',
+        diagnosis: 'Possible dust buildup or reduced cooling efficiency.',
+        solution: 'Inspect the fan and heatsink and consider professional cleaning.',
+        explanation: 'Continuous high-noise fan operation alongside elevated temperature often reflects dust accumulation restricting heatsink fin dissipation.'
+      },
+      {
+        id: 'R17',
+        title: 'Cooling Fan Failure',
+        categoryId: 'FAN',
+        conditions: ['fan_not_working', 'overheating_with_fan_failure'],
+        logicLabel: 'F03 AND F04',
+        evalType: 'ALL',
+        diagnosis: 'Possible cooling fan failure or connection problem.',
+        solution: 'Stop using the computer under overheating conditions and consult a technician.',
+        explanation: 'A non-spinning fan combined with overheating indicates a failed fan motor, bearing lockup, or disconnected fan header.'
+      },
+      {
+        id: 'R18',
+        title: 'Physical HDD Failure',
+        categoryId: 'HDD',
+        conditions: ['hdd_clicking_noise', 'hdd_files_inaccessible'],
+        logicLabel: 'D01 AND D02',
+        evalType: 'ALL',
+        diagnosis: 'Possible physical HDD failure.',
+        solution: 'Avoid repeated testing and seek professional data recovery assistance.',
+        explanation: 'Mechanical clicking noises and inaccessible files on a spinning hard drive are classic indicators of actuator or platter/head failure.'
+      },
+      {
+        id: 'R19',
+        title: 'HDD Performance Bottleneck',
+        categoryId: 'HDD',
+        conditions: ['pc_slow', 'hdd_usage_high', 'using_hdd'],
+        logicLabel: 'S01 AND D03 AND D04',
+        evalType: 'ALL',
+        diagnosis: 'Possible HDD performance bottleneck or high disk I/O activity.',
+        solution: 'Check disk health and identify processes causing high disk usage.',
+        explanation: 'Using a traditional HDD with sustained high disk activity and overall slowness points to mechanical read/write queuing or heavy background I/O.'
+      },
+      {
+        id: 'R20',
+        title: 'SSD Detection Problem',
+        categoryId: 'SSD',
+        conditions: ['using_ssd', 'ssd_not_detected', 'ssd_detection_problem_persistent'],
+        logicLabel: 'SSD01 AND SSD02 AND SSD03',
+        evalType: 'ALL',
+        diagnosis: 'Possible SSD connection, detection, or drive failure.',
+        solution: "Use the manufacturer's SSD diagnostic utility or consult a technician.",
+        explanation: 'An SSD that remains undetected in BIOS or Windows (or both) across restarts points to a loose interface/slot connection, firmware issue, or drive fault.'
+      },
+      {
+        id: 'R21',
+        title: 'SSD Health Warning',
+        categoryId: 'SSD',
+        conditions: ['using_ssd', 'ssd_health_warning'],
+        logicLabel: 'SSD01 AND SSD04',
+        evalType: 'ALL',
+        diagnosis: 'Possible SSD degradation.',
+        solution: 'Back up important data immediately and replace the SSD if failure is confirmed.',
+        explanation: 'A health or reliability warning reported by the SSD utility indicates wear leveling exhaustion or SMART fault conditions requiring prompt backup.'
+      },
+      {
+        id: 'R22',
+        title: 'Critically Low Disk Space',
+        categoryId: 'STORAGE',
+        conditions: ['disk_space_below_10_percent', 'low_disk_space_warning'],
+        logicLabel: 'ST01 AND ST02',
+        evalType: 'ALL',
+        diagnosis: 'Insufficient storage space.',
+        solution: 'Review and remove unnecessary temporary and large files.',
+        explanation: 'System drive free space below 10% paired with a Low Disk Space warning confirms severe storage capacity exhaustion.'
+      },
+      {
+        id: 'R23',
+        title: 'Windows Update Storage Problem',
+        categoryId: 'STORAGE',
+        conditions: ['update_fails_insufficient_space', 'update_storage_error_message'],
+        logicLabel: 'ST03 AND ST04',
+        evalType: 'ALL',
+        diagnosis: 'Insufficient storage is preventing Windows updates.',
+        solution: 'Use Storage Sense or Cleanup Recommendations.',
+        explanation: 'Windows update failures accompanied by explicit insufficient-space messages indicate lack of staging capacity needed to download and apply updates.'
+      },
+      {
+        id: 'R24',
+        title: 'Display Connection Problem',
+        categoryId: 'DISPLAY',
+        conditions: ['computer_running_black_screen', 'display_connection_unstable'],
+        logicLabel: 'DP01 AND DP02',
+        evalType: 'ALL',
+        diagnosis: 'Possible display connection or monitor problem.',
+        solution: 'Check display cables, monitor power, and screen connections.',
+        explanation: 'The computer runs while the screen stays black and the display cable/connection is loose or unstable, interrupting video signal delivery.'
+      },
+      {
+        id: 'R25',
+        title: 'Black Screen with Visible Mouse Pointer',
+        categoryId: 'DISPLAY',
+        conditions: ['computer_running_black_screen', 'mouse_pointer_visible_black_screen'],
+        logicLabel: 'DP01 AND DP03',
+        evalType: 'ALL',
+        diagnosis: 'Possible Windows Explorer or system process problem.',
+        solution: 'Open Task Manager and restart Windows Explorer.',
+        explanation: 'A visible cursor on a black screen shows the graphics output path works, while the desktop shell (explorer.exe) or sign-in process failed to render.'
+      },
+      {
+        id: 'R26',
+        title: 'Display Driver Problem',
+        categoryId: 'DISPLAY',
+        conditions: ['screen_flickering', 'flickering_after_display_driver_update'],
+        logicLabel: 'DP04 AND DP05',
+        evalType: 'ALL',
+        diagnosis: 'Possible display driver issue.',
+        solution: 'Update or roll back the display driver.',
+        explanation: 'Repeated screen flickering starting right after a display driver update strongly indicates a driver regression, refresh/mode mismatch, or faulty installation.'
+      },
+      {
+        id: 'R27',
+        title: 'Graphics Artifacts',
+        categoryId: 'GRAPHICS',
+        conditions: ['graphics_artifacts', 'artifacts_during_graphics_tasks'],
+        logicLabel: 'G01 AND G02',
+        evalType: 'ALL',
+        diagnosis: 'Possible GPU, driver, or graphics temperature problem.',
+        solution: 'Inspect GPU temperature and graphics drivers.',
+        explanation: 'Visual artifacts or distorted lines appearing during graphics-heavy workloads suggest GPU core/VRAM stress, overheating, or driver instability.'
+      },
+      {
+        id: 'R28',
+        title: 'Graphics Driver Failure',
+        categoryId: 'GRAPHICS',
+        conditions: ['graphics_apps_crashing', 'graphics_driver_errors'],
+        logicLabel: 'G03 AND G04',
+        evalType: 'ALL',
+        diagnosis: 'Possible graphics driver problem.',
+        solution: "Update graphics drivers using the official manufacturer's source.",
+        explanation: 'Unexpected crashes in graphics applications alongside frequent GPU driver errors indicate driver faults or TDR (Timeout Detection and Recovery) resets.'
+      },
+      {
+        id: 'R29',
+        title: 'Memory-Related Blue Screen',
+        categoryId: 'BSOD',
+        conditions: ['repeated_blue_screen', 'memory_related_stop_code'],
+        logicLabel: 'BS01 AND BS02',
+        evalType: 'ALL',
+        diagnosis: 'Possible RAM, driver, or memory-related software problem.',
+        solution: 'Run memory diagnostics and review system logs.',
+        explanation: 'Recurring BSODs with a memory-related stop code indicate invalid memory access or corruption caused by RAM faults or buggy drivers.'
+      },
+      {
+        id: 'R30',
+        title: 'New Hardware Compatibility Problem',
+        categoryId: 'BSOD',
+        conditions: ['problem_after_new_hardware'],
+        logicLabel: 'BS03',
+        evalType: 'ALL',
+        diagnosis: 'Possible hardware compatibility, faulty component, or driver problem.',
+        solution: 'Safely disconnect the newly installed hardware when appropriate and test according to manufacturer guidance.',
+        explanation: 'Instability or blue screens starting immediately after adding new hardware points to bus/power/compatibility issues or missing/conflicting drivers.'
+      },
+      {
+        id: 'R31',
+        title: 'WHEA Hardware Error',
+        categoryId: 'BSOD',
+        conditions: ['system_crashes_or_restarts', 'whea_uncorrectable_error'],
+        logicLabel: 'BS04 AND BS05',
+        evalType: 'ALL',
+        diagnosis: 'Possible hardware failure.',
+        solution: 'Review system logs and run manufacturer hardware diagnostics.',
+        explanation: 'WHEA_UNCORRECTABLE_ERROR is raised by Windows Hardware Error Architecture when a fatal unrecoverable hardware error occurs on CPU, memory, or PCIe.'
+      },
+      {
+        id: 'R32',
+        title: 'Airplane Mode Enabled',
+        categoryId: 'NETWORK',
+        conditions: ['wifi_disconnected', 'airplane_mode_enabled'],
+        logicLabel: 'N01 AND N02',
+        evalType: 'ALL',
+        diagnosis: 'Airplane Mode may be preventing wireless connectivity.',
+        solution: 'Disable Airplane Mode.',
+        explanation: 'Wi-Fi is disconnected while Airplane Mode is active, disabling wireless radio transmitters.'
+      },
+      {
+        id: 'R33',
+        title: 'Local Network Adapter Problem',
+        categoryId: 'NETWORK',
+        conditions: ['computer_no_internet', 'other_devices_internet_working'],
+        logicLabel: 'N03 AND N04',
+        evalType: 'ALL',
+        diagnosis: 'Possible local network configuration or adapter driver problem.',
+        solution: 'Run Windows Network Troubleshooter and inspect the network adapter.',
+        explanation: 'Internet access works on other local devices but fails on this computer, isolating the issue to this machine’s adapter, IP/DNS configuration, or driver.'
+      },
+      {
+        id: 'R34',
+        title: 'Router or ISP Problem',
+        categoryId: 'NETWORK',
+        conditions: ['all_devices_no_internet'],
+        logicLabel: 'N05',
+        evalType: 'ALL',
+        diagnosis: 'Possible router or Internet Service Provider problem.',
+        solution: 'Restart the router and check the ISP service status.',
+        explanation: 'None of the devices on the network can reach the internet, pointing to a shared gateway/router fault or an upstream ISP outage.'
+      },
+      {
+        id: 'R35',
+        title: 'Audio Output or Driver Problem',
+        categoryId: 'AUDIO',
+        conditions: ['no_sound', 'audio_not_muted', 'wrong_audio_output_device', 'audio_driver_problem'],
+        logicLabel: 'A01 AND A02 AND (A03 OR A04)',
+        evalType: 'R35_COMPOUND',
+        diagnosis: 'Possible audio output configuration or audio driver problem.',
+        solution: 'Select the correct output device and run Windows Audio Troubleshooter.',
+        explanation: 'Sound is absent despite volume not being muted, and either a wrong output endpoint is selected (A03) or an audio driver issue exists (A04).'
+      }
+    ];
+
+    /* =====================================================================
+       SECTION 7: WORKING MEMORY
+       ===================================================================== */
+    function createWorkingMemory(initialFacts = {}) {
+      const memory = {};
+      for (const q of QUESTIONS) {
+        memory[q.key] = null; // true = Yes, false = No, null = Not Sure / unanswered
+      }
+      for (const [k, v] of Object.entries(initialFacts)) {
+        if (Object.prototype.hasOwnProperty.call(memory, k)) {
+          memory[k] = v === true ? true : v === false ? false : null;
+        }
+      }
+      return memory;
+    }
+
+    /* =====================================================================
+       SECTION 8: INFERENCE ENGINE (FORWARD CHAINING & AND/OR EVALUATION)
+       ===================================================================== */
+    function evaluateRuleCondition(rule, wm) {
+      // Returns { status: 'MATCHED' | 'PARTIAL' | 'CONFLICT' | 'INSUFFICIENT', coverage: number, details: [...] }
+      if (rule.id === 'R35') {
+        const a01 = wm['no_sound'];
+        const a02 = wm['audio_not_muted'];
+        const a03 = wm['wrong_audio_output_device'];
+        const a04 = wm['audio_driver_problem'];
+
+        const details = [
+          { key: 'no_sound', qId: 'A01', val: a01 },
+          { key: 'audio_not_muted', qId: 'A02', val: a02 },
+          { key: 'wrong_audio_output_device', qId: 'A03', val: a03 },
+          { key: 'audio_driver_problem', qId: 'A04', val: a04 }
+        ];
+
+        const orBranchMatched = (a03 === true) || (a04 === true);
+        const orBranchPossible = (a03 === true || a04 === true) || (a03 === null || a04 === null);
+        const orBranchDenied = (a03 === false && a04 === false);
+
+        const confirmedCount = (a01 === true ? 1 : 0) + (a02 === true ? 1 : 0) + (orBranchMatched ? 1 : 0);
+        const coverage = Math.round((confirmedCount / 3) * 100);
+
+        const anyFalse = (a01 === false) || (a02 === false) || orBranchDenied;
+        if (anyFalse) {
+          return { status: confirmedCount > 0 ? 'PARTIAL' : 'INSUFFICIENT', coverage, details, confirmedCount, totalUnits: 3 };
+        }
+        if (a01 === true && a02 === true && orBranchMatched) {
+          return { status: 'MATCHED', coverage: 100, details, confirmedCount: 3, totalUnits: 3 };
+        }
+        if ((a01 === true || a02 === true || orBranchMatched) && (a01 !== false && a02 !== false && !orBranchDenied) && (a01 === null || a02 === null || orBranchPossible)) {
+          return { status: 'PARTIAL', coverage, details, confirmedCount, totalUnits: 3 };
+        }
+        return { status: 'INSUFFICIENT', coverage: 0, details, confirmedCount: 0, totalUnits: 3 };
+      }
+
+      // Standard conjunctive (AND) rules
+      const condKeys = rule.conditions;
+      const details = condKeys.map(k => ({
+        key: k,
+        qId: QUESTION_BY_KEY[k] ? QUESTION_BY_KEY[k].id : k,
+        val: wm[k]
+      }));
+
+      const confirmedCount = details.filter(d => d.val === true).length;
+      const falseCount = details.filter(d => d.val === false).length;
+      const coverage = Math.round((confirmedCount / condKeys.length) * 100);
+
+      if (confirmedCount === condKeys.length && falseCount === 0) {
+        return { status: 'MATCHED', coverage: 100, details, confirmedCount, totalUnits: condKeys.length };
+      }
+      if (falseCount > 0) {
+        return { status: confirmedCount > 0 ? 'PARTIAL' : 'INSUFFICIENT', coverage, details, confirmedCount, totalUnits: condKeys.length };
+      }
+      if (confirmedCount > 0) {
+        return { status: 'PARTIAL', coverage, details, confirmedCount, totalUnits: condKeys.length };
+      }
+      return { status: 'INSUFFICIENT', coverage: 0, details, confirmedCount: 0, totalUnits: condKeys.length };
+    }
+
+    function runForwardChaining(workingMemory, scopeCategoryId = 'GENERAL') {
+      const wm = createWorkingMemory(workingMemory);
+      const applicableRules = scopeCategoryId === 'GENERAL'
+        ? RULES
+        : RULES.filter(r => r.categoryId === scopeCategoryId);
+
+      const matchedDiagnoses = [];
+      const possibleDiagnoses = [];
+      const insufficientRules = [];
+
+      // Forward chaining pass over applicable rules
+      for (const rule of applicableRules) {
+        const evalRes = evaluateRuleCondition(rule, wm);
+        const entry = {
+          rule,
+          category: CATEGORY_MAP[rule.categoryId],
+          status: evalRes.status,
+          coverage: evalRes.coverage,
+          details: evalRes.details,
+          confirmedCount: evalRes.confirmedCount,
+          totalUnits: evalRes.totalUnits
+        };
+
+        if (evalRes.status === 'MATCHED') {
+          matchedDiagnoses.push(entry);
+        } else if (evalRes.status === 'PARTIAL') {
+          possibleDiagnoses.push(entry);
+        } else {
+          insufficientRules.push(entry);
+        }
+      }
+
+      return {
+        scopeCategoryId,
+        workingMemory: wm,
+        matchedDiagnoses,
+        possibleDiagnoses,
+        insufficientRules
+      };
+    }
+
+    /* =====================================================================
+       SECTION 9 & 10: DIAGNOSTIC & STORAGE FUNCTIONS (LOCALSTORAGE)
+       ===================================================================== */
+    const STORAGE_KEY = 'pc_expert_sessions_v1';
+
+    function safeLoadSessions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && typeof item === 'object' && item.id);
+      } catch (err) {
+        console.warn('Corrupted LocalStorage data recovered safely:', err);
+        return [];
+      }
+    }
+
+    function saveSessionsToStorage(sessions) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+        return true;
+      } catch (err) {
+        showToast('Unable to save to LocalStorage (storage quota or privacy mode).');
+        return false;
+      }
+    }
+
+    function getQuestionsForScope(scopeCategoryId) {
+      if (scopeCategoryId === 'GENERAL') {
+        return [...QUESTIONS];
+      }
+      if (scopeCategoryId === 'HDD') {
+        // R19 uses shared S01 question from Slow Performance
+        const s01 = QUESTION_BY_ID['S01'];
+        const hddQs = QUESTIONS.filter(q => q.categoryId === 'HDD');
+        return [s01, ...hddQs];
+      }
+      return QUESTIONS.filter(q => q.categoryId === scopeCategoryId);
+    }
+
+    /* =====================================================================
+       SECTION 11, 12, 13, 14, 15: NAVIGATION, DASHBOARD, RENDERING & INIT
+       ===================================================================== */
+    const appState = {
+      currentPage: 'dashboard',
+      sessions: [],
+      activeReport: null,
+      assessment: {
+        active: false,
+        scopeCategoryId: null,
+        questions: [],
+        currentIndex: 0,
+        workingMemory: createWorkingMemory()
+      },
+      confirmCallback: null,
+      charts: {}
+    };
+
+    function navigateTo(pageId) {
+      const validPages = ['dashboard', 'new-diagnosis', 'assessment', 'results', 'knowledge-base', 'history', 'architecture', 'about'];
+      if (!validPages.includes(pageId)) return;
+
+      appState.currentPage = pageId;
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `page-${pageId}`);
+      });
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      const titles = {
+        'dashboard': 'Dashboard',
+        'new-diagnosis': 'New Diagnosis',
+        'assessment': 'Diagnostic Assessment',
+        'results': 'Diagnosis Results',
+        'knowledge-base': 'Knowledge Base',
+        'history': 'Diagnostic History',
+        'architecture': 'System Architecture',
+        'about': 'About System'
+      };
+      document.getElementById('headerPageTitle').textContent = titles[pageId] || 'PC EXPERT';
+
+      closeMobileSidebar();
+
+      if (pageId === 'dashboard') renderDashboard();
+      if (pageId === 'new-diagnosis') renderCategoriesGrid();
+      if (pageId === 'assessment') renderAssessmentPage();
+      if (pageId === 'results') renderResultsPage();
+      if (pageId === 'knowledge-base') renderKnowledgeBase();
+      if (pageId === 'history') renderHistoryPage();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      appState.confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal(confirmed) {
+      document.getElementById('confirmModal').classList.remove('open');
+      const cb = appState.confirmCallback;
+      appState.confirmCallback = null;
+      if (confirmed && typeof cb === 'function') cb();
+    }
+
+    function closeSessionModal() {
+      document.getElementById('sessionModal').classList.remove('open');
+    }
+
+    function startQuickDiagnosis() {
+      startAssessment('GENERAL');
+    }
+
+    function startAssessment(scopeCategoryId) {
+      const qs = getQuestionsForScope(scopeCategoryId);
+      if (!qs.length) {
+        showToast('No questions found for selected scope.');
+        return;
+      }
+      appState.assessment = {
+        active: true,
+        scopeCategoryId,
+        questions: qs,
+        currentIndex: 0,
+        workingMemory: createWorkingMemory()
+      };
+      navigateTo('assessment');
+      showToast(scopeCategoryId === 'GENERAL' ? 'Started General Diagnosis across all categories.' : `Started ${CATEGORY_MAP[scopeCategoryId].name} assessment.`);
+    }
+
+    function confirmLeaveAssessment() {
+      if (!appState.assessment.active) {
+        navigateTo('new-diagnosis');
+        return;
+      }
+      openConfirmModal(
+        'Leave Current Assessment?',
+        'Your current unsaved answers will be discarded if you return to category selection.',
+        () => {
+          appState.assessment.active = false;
+          navigateTo('new-diagnosis');
+        }
+      );
+    }
+
+    function selectAnswer(value) {
+      const a = appState.assessment;
+      if (!a.active || !a.questions[a.currentIndex]) return;
+      const q = a.questions[a.currentIndex];
+      a.workingMemory[q.key] = value;
+      renderAssessmentPage();
+      if (a.currentIndex < a.questions.length - 1) {
+        setTimeout(() => {
+          if (appState.assessment.active && appState.assessment.currentIndex === a.currentIndex) {
+            appState.assessment.currentIndex += 1;
+            renderAssessmentPage();
+          }
+        }, 160);
+      }
+    }
+
+    function prevQuestion() {
+      const a = appState.assessment;
+      if (a.active && a.currentIndex > 0) {
+        a.currentIndex -= 1;
+        renderAssessmentPage();
+      }
+    }
+
+    function nextQuestion() {
+      const a = appState.assessment;
+      if (a.active && a.currentIndex < a.questions.length - 1) {
+        a.currentIndex += 1;
+        renderAssessmentPage();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      const a = appState.assessment;
+      if (a.active && index >= 0 && index < a.questions.length) {
+        a.currentIndex = index;
+        renderAssessmentPage();
+      }
+    }
+
+    function confirmFinishAssessment() {
+      const a = appState.assessment;
+      if (!a.active) return;
+      const unanswered = a.questions.filter(q => a.workingMemory[q.key] === null).length;
+      const msg = unanswered > 0
+        ? `You have ${unanswered} unanswered or "Not Sure" question(s) (stored as null, never treated as No). Submit assessment and run Forward Chaining now?`
+        : 'Submit all answers and execute the Forward Chaining inference engine?';
+      openConfirmModal('Finish Diagnostic Assessment', msg, () => submitAssessment());
+    }
+
+    function submitAssessment() {
+      const a = appState.assessment;
+      if (!a.active) return;
+
+      const inference = runForwardChaining(a.workingMemory, a.scopeCategoryId);
+      const answeredCount = a.questions.filter(q => a.workingMemory[q.key] !== null).length;
+      const now = new Date();
+      const sessionId = 'SES-' + now.getFullYear().toString().slice(-2) +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        String(now.getDate()).padStart(2, '0') + '-' +
+        Math.random().toString(36).substring(2, 6).toUpperCase();
+
+      const matchedIds = inference.matchedDiagnoses.map(m => m.rule.id);
+      const possibleIds = inference.possibleDiagnoses.map(p => p.rule.id);
+      const primaryDiagnosis = inference.matchedDiagnoses.length
+        ? inference.matchedDiagnoses[0].rule.title
+        : (inference.possibleDiagnoses.length ? `Possible: ${inference.possibleDiagnoses[0].rule.title}` : 'No Matching Diagnosis');
+
+      const sessionStatus = inference.matchedDiagnoses.length
+        ? 'Confirmed'
+        : (inference.possibleDiagnoses.length ? 'Possible' : 'No Match');
+
+      const maxCoverage = inference.matchedDiagnoses.length
+        ? Math.max(...inference.matchedDiagnoses.map(m => m.coverage))
+        : (inference.possibleDiagnoses.length ? Math.max(...inference.possibleDiagnoses.map(p => p.coverage)) : 0);
+
+      const sessionRecord = {
+        id: sessionId,
+        timestamp: now.toISOString(),
+        dateOnly: now.toISOString().slice(0, 10),
+        formattedDate: now.toLocaleString(),
+        scopeCategoryId: a.scopeCategoryId,
+        categoryName: a.scopeCategoryId === 'GENERAL' ? 'General Diagnosis' : CATEGORY_MAP[a.scopeCategoryId].name,
+        totalQuestions: a.questions.length,
+        answeredCount,
+        answers: { ...a.workingMemory },
+        matchedDiagnoses: inference.matchedDiagnoses,
+        possibleDiagnoses: inference.possibleDiagnoses,
+        insufficientRules: inference.insufficientRules,
+        matchingRuleIds: [...matchedIds, ...possibleIds],
+        confirmedCount: inference.matchedDiagnoses.length,
+        possibleCount: inference.possibleDiagnoses.length,
+        primaryDiagnosis,
+        evidenceCoverage: maxCoverage,
+        status: sessionStatus
+      };
+
+      appState.sessions.unshift(sessionRecord);
+      saveSessionsToStorage(appState.sessions);
+      appState.activeReport = sessionRecord;
+      a.active = false;
+
+      showToast(`Assessment complete (${sessionId}). ${inference.matchedDiagnoses.length} confirmed diagnosis(es).`);
+      navigateTo('results');
+    }
+
+    function saveCurrentReportNotification() {
+      if (!appState.activeReport) {
+        showToast('No report available to save.');
+        return;
+      }
+      saveSessionsToStorage(appState.sessions);
+      showToast(`Report ${appState.activeReport.id} is saved in browser LocalStorage.`);
+    }
+
+    function reopenSessionReport(sessionId) {
+      const found = appState.sessions.find(s => s.id === sessionId);
+      if (!found) {
+        showToast('Session not found.');
+        return;
+      }
+      appState.activeReport = found;
+      navigateTo('results');
+    }
+
+    function viewSessionDetailsModal(sessionId) {
+      const s = appState.sessions.find(item => item.id === sessionId);
+      if (!s) return;
+
+      const answeredRows = Object.entries(s.answers || {})
+        .filter(([, v]) => v !== null)
+        .map(([key, val]) => {
+          const q = QUESTION_BY_KEY[key];
+          const label = q ? `${q.id}: ${q.text}` : key;
+          const badge = val === true
+            ? '<span class="badge badge-confirmed">YES (true)</span>'
+            : '<span class="badge badge-possible" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.14);">NO (false)</span>';
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;background:var(--bg-panel);border-radius:8px;font-size:0.84rem;">
+            <span>${escapeHtml(label)}</span>${badge}
+          </div>`;
+        }).join('');
+
+      document.getElementById('modalTitle').textContent = `Session ${s.id} — ${s.categoryName}`;
+      document.getElementById('modalBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;font-size:0.86rem;">
+          <div style="padding:10px;background:var(--bg-panel);border-radius:8px;"><strong>Date:</strong> ${escapeHtml(s.formattedDate)}</div>
+          <div style="padding:10px;background:var(--bg-panel);border-radius:8px;"><strong>Status:</strong> ${escapeHtml(s.status)}</div>
+          <div style="padding:10px;background:var(--bg-panel);border-radius:8px;"><strong>Answered:</strong> <span class="stat-num">${s.answeredCount} / ${s.totalQuestions}</span></div>
+          <div style="padding:10px;background:var(--bg-panel);border-radius:8px;"><strong>Evidence Coverage:</strong> <span class="stat-num" style="color:var(--soft-green);">${s.evidenceCoverage}%</span> <span style="font-size:0.74rem;color:var(--text-secondary);">(Not a statistical probability)</span></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <strong style="font-size:0.9rem;">Recorded Answers:</strong>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+            ${answeredRows || '<div style="color:var(--text-secondary);font-size:0.85rem;">No Yes/No answers recorded.</div>'}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="closeSessionModal(); reopenSessionReport('${s.id}');">Open Full Report</button>
+        </div>
+      `;
+      document.getElementById('sessionModal').classList.add('open');
+    }
+
+    function deleteSession(sessionId) {
+      openConfirmModal(
+        'Delete Session?',
+        `Remove diagnostic session ${sessionId} from LocalStorage?`,
+        () => {
+          appState.sessions = appState.sessions.filter(s => s.id !== sessionId);
+          saveSessionsToStorage(appState.sessions);
+          if (appState.activeReport && appState.activeReport.id === sessionId) {
+            appState.activeReport = null;
+          }
+          renderHistoryPage();
+          renderDashboard();
+          showToast(`Deleted session ${sessionId}.`);
+        }
+      );
+    }
+
+    function confirmClearHistory() {
+      openConfirmModal(
+        'Clear All Diagnostic History?',
+        'This permanently deletes all saved diagnostic sessions from this browser’s LocalStorage.',
+        () => {
+          appState.sessions = [];
+          appState.activeReport = null;
+          saveSessionsToStorage([]);
+          renderHistoryPage();
+          renderDashboard();
+          showToast('All diagnostic history cleared.');
+        }
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Render Functions */
+    function renderDashboard() {
+      const sessions = appState.sessions;
+      const totalSessions = sessions.length;
+      const totalDiagnoses = sessions.reduce((acc, s) => acc + (s.confirmedCount || 0) + (s.possibleCount || 0), 0);
+      const confirmedDiagnoses = sessions.reduce((acc, s) => acc + (s.confirmedCount || 0), 0);
+      const possibleDiagnoses = sessions.reduce((acc, s) => acc + (s.possibleCount || 0), 0);
+
+      document.getElementById('statTotalSessions').textContent = totalSessions;
+      document.getElementById('statTotalCategories').textContent = CATEGORIES.length;
+      document.getElementById('statTotalRules').textContent = RULES.length;
+      document.getElementById('statTotalDiagnoses').textContent = totalDiagnoses;
+      document.getElementById('statConfirmedDiagnoses').textContent = confirmedDiagnoses;
+      document.getElementById('statPossibleDiagnoses').textContent = possibleDiagnoses;
+
+      renderRecentDiagnosesTable();
+      renderDashboardCharts();
+    }
+
+    function renderRecentDiagnosesTable() {
+      const container = document.getElementById('dashboardRecentContainer');
+      const recent = appState.sessions.slice(0, 5);
+      if (!recent.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="padding:28px 16px;">
+            <svg width="38" height="38" style="color:var(--sky);"><use href="#svg-history"></use></svg>
+            <h3>No Diagnostic Sessions Yet</h3>
+            <p>Run your first diagnostic assessment to see recent diagnoses appear here.</p>
+            <button class="btn btn-primary btn-sm" type="button" onclick="startQuickDiagnosis()">Start New Diagnosis</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = recent.map(s => {
+        const catObj = s.scopeCategoryId !== 'GENERAL' ? CATEGORY_MAP[s.scopeCategoryId] : null;
+        const color = catObj ? catObj.color : '#10B981';
+        const ruleIdsText = s.matchingRuleIds && s.matchingRuleIds.length ? s.matchingRuleIds.join(', ') : 'None';
+        const statusBadge = s.status === 'Confirmed'
+          ? '<span class="badge badge-confirmed">Confirmed</span>'
+          : (s.status === 'Possible' ? '<span class="badge badge-possible">Possible</span>' : '<span class="badge badge-nomatch">No Match</span>');
+
+        return `<tr>
+          <td style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(s.formattedDate)}</td>
+          <td><span style="color:${color};font-weight:700;">● ${escapeHtml(s.categoryName)}</span></td>
+          <td style="font-weight:600;">${escapeHtml(s.primaryDiagnosis)}</td>
+          <td><span class="stat-num" style="font-size:0.8rem;">${escapeHtml(ruleIdsText)}</span></td>
+          <td>${statusBadge}</td>
+          <td><button class="btn btn-ghost btn-sm" type="button" onclick="reopenSessionReport('${s.id}')">View Details</button></td>
+        </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Diagnosis</th>
+                <th>Rule ID</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderDashboardCharts() {
+      const sessions = appState.sessions;
+
+      // 1. Diagnostic Activity (last 7 dates or session sequence)
+      const activityLabels = sessions.length
+        ? sessions.slice(0, 7).reverse().map(s => s.id)
+        : ['No Sessions'];
+      const activityValues = sessions.length
+        ? sessions.slice(0, 7).reverse().map(s => (s.confirmedCount || 0) + (s.possibleCount || 0))
+        : [0];
+
+      // 2. Category Distribution across 15 categories
+      const catCounts = CATEGORIES.map(cat => {
+        return sessions.filter(s => s.scopeCategoryId === cat.id).length;
+      });
+      const hasCatData = catCounts.some(v => v > 0);
+      const catValues = hasCatData ? catCounts : CATEGORIES.map(c => RULES.filter(r => r.categoryId === c.id).length);
+
+      // 3. Top Matched Rules
+      const ruleFreq = {};
+      for (const s of sessions) {
+        for (const rId of (s.matchingRuleIds || [])) {
+          ruleFreq[rId] = (ruleFreq[rId] || 0) + 1;
+        }
+      }
+     const topRules = Object.entries(ruleFreq).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const ruleLabels = topRules.length ? topRules.map(x => x[0]) : ['R01', 'R07', 'R14', 'R20', 'R32'];
+      const ruleValues = topRules.length ? topRules.map(x => x[1]) : [0, 0, 0, 0, 0];
+
+      // 4. Diagnosis Status Overview
+      const confirmedTotal = sessions.reduce((a, s) => a + (s.confirmedCount || 0), 0);
+      const possibleTotal = sessions.reduce((a, s) => a + (s.possibleCount || 0), 0);
+      const noMatchTotal = sessions.filter(s => s.status === 'No Match').length;
+      const statusValues = [confirmedTotal, possibleTotal, noMatchTotal];
+
+      if (window.Chart) {
+        drawChartJs('activityChart', 'line', {
+          labels: activityLabels,
+          datasets: [{
+            label: 'Diagnoses per Session',
+            data: activityValues,
+            borderColor: '#38BDF8',
+            backgroundColor: 'rgba(56, 189, 248, 0.2)',
+            fill: true,
+            tension: 0.35,
+            pointBackgroundColor: '#10B981'
+          }]
+        });
+
+        drawChartJs('categoryChart', 'bar', {
+          labels: CATEGORIES.map(c => c.name.split(' ')[0]),
+          datasets: [{
+            label: hasCatData ? 'Sessions' : 'Rules in Category',
+            data: catValues,
+            backgroundColor: CATEGORIES.map(c => c.color),
+            borderRadius: 6
+          }]
+        });
+
+        drawChartJs('rulesChart', 'bar', {
+          labels: ruleLabels,
+          datasets: [{
+            label: 'Rule Match Count',
+            data: ruleValues,
+            backgroundColor: ['#8B5CF6', '#EC4899', '#F59E0B', '#06B6D4', '#10B981', '#38BDF8'],
+            borderRadius: 6
+          }]
+        });
+
+        drawChartJs('statusChart', 'doughnut', {
+          labels: ['Confirmed', 'Possible', 'No Match'],
+          datasets: [{
+            data: statusValues.some(v => v > 0) ? statusValues : [1, 0, 0],
+            backgroundColor: ['#10B981', '#F59E0B', '#64748B'],
+            borderWidth: 0
+          }]
+        });
+      } else {
+        drawFallbackCanvas('activityChart', activityLabels, activityValues, '#38BDF8');
+        drawFallbackCanvas('categoryChart', CATEGORIES.map(c => c.id), catValues, '#8B5CF6');
+        drawFallbackCanvas('rulesChart', ruleLabels, ruleValues, '#F59E0B');
+        drawFallbackCanvas('statusChart', ['Confirmed', 'Possible', 'No Match'], statusValues, '#10B981');
+      }
+    }
+
+    function drawChartJs(canvasId, type, data) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (appState.charts[canvasId]) {
+        appState.charts[canvasId].destroy();
+      }
+      appState.charts[canvasId] = new Chart(canvas.getContext('2d'), {
+        type,
+        data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#CBD5E1', font: { family: 'Inter', size: 11 } }
+            }
+          },
+          scales: type === 'doughnut' ? undefined : {
+            x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { beginAtZero: true, ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
+          }
+        }
+      });
+    }
+
+    function drawFallbackCanvas(canvasId, labels, values, color) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth || 320;
+      const h = canvas.height = 240;
+      ctx.clearRect(0, 0, w, h);
+      const maxVal = Math.max(1, ...values);
+      const barW = Math.max(16, (w - 50) / Math.max(1, values.length) - 8);
+      values.forEach((val, idx) => {
+        const barH = Math.round((val / maxVal) * (h - 60));
+        const x = 30 + idx * (barW + 8);
+        const y = h - 30 - barH;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, barW, barH);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px sans-serif';
+        ctx.fillText(String(labels[idx]).slice(0, 6), x, h - 12);
+      });
+    }
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const ruleCount = RULES.filter(r => r.categoryId === cat.id).length;
+        return `
+          <div class="cat-card" style="--cat-color:${cat.color};">
+            <div>
+              <div class="cat-card-head">
+                <div class="cat-icon-box"><svg width="24" height="24"><use href="#${cat.icon}"></use></svg></div>
+                <div>
+                  <div class="cat-name">${escapeHtml(cat.name)}</div>
+                  <div class="cat-desc">${escapeHtml(cat.desc)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="cat-card-foot">
+              <span class="cat-rules-count">${ruleCount} Rule${ruleCount > 1 ? 's' : ''}</span>
+              <button class="btn btn-ghost btn-sm" style="border-color:${cat.color};color:${cat.color};" type="button" onclick="startAssessment('${cat.id}')">
+                Start Diagnosis
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAssessmentPage() {
+      const a = appState.assessment;
+      const emptyEl = document.getElementById('assessmentEmptyState');
+      const activeEl = document.getElementById('assessmentActiveContainer');
+
+      if (!a.active || !a.questions.length) {
+        emptyEl.style.display = 'block';
+        activeEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      activeEl.style.display = 'block';
+
+      const total = a.questions.length;
+      const idx = Math.min(Math.max(0, a.currentIndex), total - 1);
+      a.currentIndex = idx;
+      const q = a.questions[idx];
+      const cat = CATEGORY_MAP[q.categoryId];
+      const scopeLabel = a.scopeCategoryId === 'GENERAL' ? 'General Diagnosis' : CATEGORY_MAP[a.scopeCategoryId].name;
+
+      document.getElementById('assessTitle').textContent = `Diagnostic Assessment — ${scopeLabel}`;
+      document.getElementById('assessSubtitle').textContent = `Key: ${q.key} • Not Sure is stored as Unknown (null), never as No.`;
+
+      const iconWrap = document.getElementById('assessCatIcon');
+      iconWrap.style.setProperty('--cat-color', cat.color);
+      iconWrap.innerHTML = `<svg width="24" height="24"><use href="#${cat.icon}"></use></svg>`;
+
+      const answeredCount = a.questions.filter(item => a.workingMemory[item.key] !== null).length;
+      const unansweredCount = total - answeredCount;
+      const pct = Math.round(((idx + 1) / total) * 100);
+
+      document.getElementById('qCounterLabel').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('answeredCountLabel').textContent = `${answeredCount} Answered`;
+      document.getElementById('progressPercentLabel').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      document.getElementById('questionIdBadge').textContent = q.id;
+      const qCatBadge = document.getElementById('questionCategoryBadge');
+      qCatBadge.textContent = cat.name;
+      qCatBadge.style.background = `${cat.color}22`;
+      qCatBadge.style.color = cat.color;
+      qCatBadge.style.borderColor = `${cat.color}66`;
+
+      document.getElementById('questionTextDisplay').textContent = q.text;
+
+      const currentVal = a.workingMemory[q.key];
+      document.getElementById('btnAnswerYes').classList.toggle('selected', currentVal === true);
+      document.getElementById('btnAnswerNo').classList.toggle('selected', currentVal === false);
+      document.getElementById('btnAnswerUnsure').classList.toggle('selected', currentVal === null && answeredCount > 0);
+
+      document.getElementById('prevQuestionBtn').disabled = idx === 0;
+      document.getElementById('nextQuestionBtn').disabled = idx === total - 1;
+
+      document.getElementById('unansweredWarningText').textContent = unansweredCount > 0
+        ? `${unansweredCount} question(s) currently Not Sure / unanswered`
+        : 'All questions answered';
+
+      document.getElementById('questionReviewChips').innerHTML = a.questions.map((item, i) => {
+        const v = a.workingMemory[item.key];
+        let cls = 'q-chip';
+        if (v === true) cls += ' answered-yes';
+        else if (v === false) cls += ' answered-no';
+        if (i === idx) cls += ' current';
+        return `<button class="${cls}" type="button" onclick="jumpToQuestion(${i})">${item.id}</button>`;
+      }).join('');
+    }
+
+    function renderResultsPage() {
+      const report = appState.activeReport;
+      const emptyEl = document.getElementById('resultsEmptyState');
+      const contentEl = document.getElementById('resultsContentContainer');
+
+      if (!report) {
+        emptyEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      contentEl.style.display = 'block';
+
+      const matched = report.matchedDiagnoses || [];
+      const possible = report.possibleDiagnoses || [];
+      const allMatchedAndPossible = [...matched, ...possible];
+
+      // Safety warnings triggered by matched or possible critical rules
+      const matchedIds = new Set(matched.map(m => m.rule.id));
+      const possibleIds = new Set(possible.map(p => p.rule.id));
+      const hasAny = id => matchedIds.has(id) || possibleIds.has(id);
+
+      const warnings = [];
+      if (hasAny('R18')) warnings.push('Possible physical HDD failure: Avoid repeated testing and seek professional data recovery assistance.');
+      if (hasAny('R14') || hasAny('R13')) warnings.push('Severe overheating / thermal throttling: Reduce load immediately and inspect cooling/ventilation.');
+      if (hasAny('R17')) warnings.push('Cooling fan failure: Stop using the computer under overheating conditions and consult a technician.');
+      if (hasAny('R06') || hasAny('R20') || hasAny('R31')) warnings.push('Possible hardware failure: Back up critical data and run manufacturer hardware diagnostics.');
+      if (hasAny('R21') || hasAny('R22')) warnings.push('Important data backup recommended before drive replacement or major disk cleanup.');
+
+      const safetyHtml = warnings.length ? `
+        <div class="safety-box">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#FCA5A5;">
+            <svg width="20" height="20"><use href="#svg-warn"></use></svg>
+            <span>Safety & Data Protection Warnings</span>
+          </div>
+          ${warnings.map(w => `<div class="safety-item"><span>•</span><span>${escapeHtml(w)}</span></div>`).join('')}
+        </div>
+      ` : '';
+
+      let matchedHtml = '';
+      if (!matched.length) {
+        matchedHtml = `
+          <div class="result-card">
+            <h2 style="font-size:1.15rem;margin-bottom:8px;">Confirmed Diagnoses</h2>
+            <p style="color:var(--text-secondary);">No matching diagnosis was identified based on the provided answers. Provide additional symptom information or consult a qualified technician.</p>
+          </div>
+        `;
+      } else {
+        matchedHtml = matched.map(item => `
+          <div class="result-card" style="border-color:rgba(16,185,129,0.5);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div>
+                <span class="badge badge-confirmed">Confirmed Diagnosis</span>
+                <span class="badge badge-insufficient" style="margin-left:6px;color:${item.category.color};border-color:${item.category.color}66;">${escapeHtml(item.category.name)}</span>
+                <span class="stat-num" style="margin-left:8px;font-size:0.86rem;">${item.rule.id}</span>
+              </div>
+              <div>
+                <strong class="stat-num" style="color:var(--soft-green);font-size:1.05rem;">${item.coverage}%</strong>
+                <span style="font-size:0.78rem;color:var(--text-secondary);">Evidence Coverage — Not a statistical probability.</span>
+              </div>
+            </div>
+            <h2 style="font-size:1.22rem;font-weight:800;margin-bottom:6px;">${escapeHtml(item.rule.title)} — ${escapeHtml(item.rule.diagnosis)}</h2>
+            <p style="font-size:0.9rem;color:#CBD5E1;margin-bottom:12px;"><strong>Explanation:</strong> ${escapeHtml(item.rule.explanation)}</p>
+            <div style="margin-bottom:12px;">
+              <strong style="font-size:0.86rem;color:var(--sky);">IF Conditions & Confirmed Evidence (${escapeHtml(item.rule.logicLabel)}):</strong>
+              <ul class="condition-list">${renderConditionItems(item.details)}</ul>
+            </div>
+            <div style="padding:12px 14px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);">
+              <strong style="color:var(--soft-green);font-size:0.88rem;">Recommended Solution (Step-by-Step):</strong>
+              <ol style="padding-left:18px;margin-top:6px;font-size:0.88rem;color:#E2E8F0;">
+                <li>${escapeHtml(item.rule.solution)}</li>
+                <li>Re-test the symptom after applying the change and verify system stability.</li>
+              </ol>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      let possibleHtml = '';
+      if (possible.length) {
+        possibleHtml = `
+          <div class="result-card" style="border-color:rgba(245,158,11,0.45);">
+            <h2 style="font-size:1.12rem;color:var(--amber);margin-bottom:6px;">Possible Diagnoses (Partially Supported Rules)</h2>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">
+              Partially matched rules are separated from confirmed diagnoses and never presented as confirmed.
+            </p>
+            ${possible.map(item => `
+              <div style="padding:14px;border-radius:12px;background:var(--bg-panel);border:1px solid var(--border-subtle);margin-bottom:12px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                  <div>
+                    <span class="badge badge-possible">Possible Diagnosis</span>
+                    <strong style="margin-left:8px;">${item.rule.id} — ${escapeHtml(item.rule.title)}</strong>
+                  </div>
+                  <span class="stat-num" style="color:var(--amber);font-size:0.88rem;">${item.coverage}% Evidence Coverage — Not a statistical probability.</span>
+                </div>
+                <div style="font-size:0.88rem;margin-bottom:8px;">${escapeHtml(item.rule.diagnosis)}</div>
+                <ul class="condition-list">${renderConditionItems(item.details)}</ul>
+                <div style="margin-top:8px;font-size:0.85rem;color:var(--text-secondary);"><strong>Suggested Action:</strong> ${escapeHtml(item.rule.solution)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      contentEl.innerHTML = `
+        <div class="result-card" style="background:linear-gradient(120deg,rgba(20,33,61,0.9),rgba(139,92,246,0.14));">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:0.8rem;color:var(--sky);font-weight:700;">SESSION ID: <span class="stat-num">${escapeHtml(report.id)}</span></div>
+              <h2 style="font-size:1.25rem;font-weight:800;margin-top:2px;">Scope: ${escapeHtml(report.categoryName)}</h2>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(report.formattedDate)} • Answered ${report.answeredCount} of ${report.totalQuestions} questions</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="stat-num" style="font-size:1.25rem;color:var(--soft-green);">${matched.length} Confirmed / ${possible.length} Possible</div>
+              <div style="font-size:0.76rem;color:var(--text-secondary);">All matching rules evaluated</div>
+            </div>
+          </div>
+        </div>
+        ${safetyHtml}
+        ${matchedHtml}
+        ${possibleHtml}
+      `;
+    }
+
+    function renderConditionItems(details) {
+      return details.map(d => {
+        const q = QUESTION_BY_KEY[d.key];
+        const qLabel = q ? `${q.id} (${q.key}): ${q.text}` : d.key;
+        let statusTag = '<span class="badge badge-insufficient">Unknown (null)</span>';
+        if (d.val === true) statusTag = '<span class="badge badge-confirmed">Confirmed (Yes)</span>';
+        else if (d.val === false) statusTag = '<span class="badge badge-possible" style="color:#FCA5A5;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.14);">Denied (No)</span>';
+        return `<li class="condition-item">${statusTag}<span>${escapeHtml(qLabel)}</span></li>`;
+      }).join('');
+    }
+
+    function populateKnowledgeBaseFilters() {
+      const kbSelect = document.getElementById('kbCategoryFilter');
+      const histSelect = document.getElementById('historyCategoryFilter');
+      for (const cat of CATEGORIES) {
+        const opt1 = document.createElement('option');
+        opt1.value = cat.id;
+        opt1.textContent = cat.name;
+        kbSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = cat.id;
+        opt2.textContent = cat.name;
+        histSelect.appendChild(opt2);
+      }
+    }
+
+    function renderKnowledgeBase() {
+      const kw = (document.getElementById('kbKeywordSearch').value || '').trim().toLowerCase();
+      const catId = document.getElementById('kbCategoryFilter').value;
+      const ruleIdQuery = (document.getElementById('kbRuleIdSearch').value || '').trim().toLowerCase();
+
+      const filtered = RULES.filter(rule => {
+        if (catId !== 'ALL' && rule.categoryId !== catId) return false;
+        if (ruleIdQuery && !rule.id.toLowerCase().includes(ruleIdQuery)) return false;
+        if (kw) {
+          const condText = rule.conditions.map(k => QUESTION_BY_KEY[k] ? QUESTION_BY_KEY[k].text : k).join(' ');
+          const hay = `${rule.id} ${rule.title} ${rule.diagnosis} ${rule.solution} ${rule.explanation} ${condText}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('kbRulesContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg width="42" height="42" style="color:var(--cyan);"><use href="#svg-kb"></use></svg>
+            <h3>No Matching Rules Found</h3>
+            <p>Try clearing your Rule ID filter, category selection, or keyword search.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(rule => {
+        const cat = CATEGORY_MAP[rule.categoryId];
+        const condItems = rule.conditions.map(k => {
+          const q = QUESTION_BY_KEY[k];
+          return `<li><strong>${q ? q.id : k}</strong> (${escapeHtml(k)}): ${escapeHtml(q ? q.text : k)}</li>`;
+        }).join('');
+
+        return `
+          <div class="rule-card" style="--rule-color:${cat.color};">
+            <div class="rule-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="stat-num" style="color:${cat.color};font-size:0.9rem;">${rule.id}</span>
+                <strong style="font-size:0.98rem;">${escapeHtml(rule.title)}</strong>
+                <span class="badge badge-insufficient" style="color:${cat.color};border-color:${cat.color}66;">${escapeHtml(cat.name)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="stat-num" style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(rule.logicLabel)}</span>
+                <span class="btn btn-ghost btn-sm">Details</span>
+              </div>
+            </div>
+            <div class="rule-body">
+              <div style="margin-bottom:10px;">
+                <strong style="color:var(--sky);font-size:0.86rem;">IF Conditions (${escapeHtml(rule.logicLabel)}):</strong>
+                <ul style="padding-left:20px;margin-top:4px;font-size:0.86rem;color:#CBD5E1;">${condItems}</ul>
+              </div>
+              <div style="margin-bottom:8px;font-size:0.88rem;"><strong style="color:var(--soft-green);">THEN Diagnosis:</strong> ${escapeHtml(rule.diagnosis)}</div>
+              <div style="margin-bottom:8px;font-size:0.88rem;color:var(--text-secondary);"><strong>Explanation:</strong> ${escapeHtml(rule.explanation)}</div>
+              <div style="font-size:0.88rem;color:var(--amber);"><strong>Recommended Solution:</strong> ${escapeHtml(rule.solution)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAllRules(expand) {
+      document.querySelectorAll('#kbRulesContainer .rule-card').forEach(card => {
+        card.classList.toggle('expanded', expand);
+      });
+    }
+
+    function renderHistoryPage() {
+      const q = (document.getElementById('historySearchInput').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('historyCategoryFilter').value;
+      const dateFilter = document.getElementById('historyDateFilter').value;
+
+      const filtered = appState.sessions.filter(s => {
+        if (catFilter !== 'ALL' && s.scopeCategoryId !== catFilter) return false;
+        if (dateFilter && s.dateOnly !== dateFilter) return false;
+        if (q) {
+          const hay = `${s.id} ${s.categoryName} ${s.primaryDiagnosis} ${(s.matchingRuleIds || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('historyTableContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg width="44" height="44" style="color:var(--amber);"><use href="#svg-history"></use></svg>
+            <h3>No Saved Sessions Match</h3>
+            <p>Start a new diagnostic session or adjust your search and filter criteria.</p>
+            <button class="btn btn-primary btn-sm" type="button" onclick="navigateTo('new-diagnosis')">Start New Diagnosis</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = filtered.map(s => {
+        const rulesStr = (s.matchingRuleIds && s.matchingRuleIds.length) ? s.matchingRuleIds.join(', ') : '—';
+        const statusBadge = s.status === 'Confirmed'
+          ? '<span class="badge badge-confirmed">Confirmed</span>'
+          : (s.status === 'Possible' ? '<span class="badge badge-possible">Possible</span>' : '<span class="badge badge-nomatch">No Match</span>');
+
+        return `<tr>
+          <td><span class="stat-num" style="font-size:0.8rem;">${escapeHtml(s.id)}</span></td>
+          <td style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(s.formattedDate)}</td>
+          <td>${escapeHtml(s.categoryName)}</td>
+          <td><span class="stat-num">${s.answeredCount}</span> / ${s.totalQuestions}</td>
+          <td style="font-weight:600;">${escapeHtml(s.primaryDiagnosis)}</td>
+          <td><span class="stat-num" style="font-size:0.8rem;">${escapeHtml(rulesStr)}</span></td>
+          <td><span class="stat-num" style="color:var(--soft-green);">${s.evidenceCoverage}%</span></td>
+          <td>${statusBadge}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="viewSessionDetailsModal('${s.id}')">Details</button>
+              <button class="btn btn-primary btn-sm" type="button" onclick="reopenSessionReport('${s.id}')">Reopen</button>
+              <button class="btn btn-danger btn-sm" type="button" onclick="deleteSession('${s.id}')">Delete</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Date & Time</th>
+                <th>Category</th>
+                <th>Answered</th>
+                <th>Diagnosis</th>
+                <th>Matching Rules</th>
+                <th>Evidence Coverage</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function initApp() {
+      const now = new Date();
+      document.getElementById('currentDateDisplay').textContent = now.toLocaleDateString(undefined, {
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+      });
+
+      appState.sessions = safeLoadSessions();
+      populateKnowledgeBaseFilters();
+      renderCategoriesGrid();
+      renderKnowledgeBase();
+      renderDashboard();
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+      document.getElementById('mobileCloseBtn').addEventListener('click', closeMobileSidebar);
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
